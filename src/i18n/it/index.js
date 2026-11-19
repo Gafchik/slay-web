@@ -605,6 +605,201 @@ export default {
           command: 'slay run your-next-command'
         }
       },
+      passwords: {
+        title: 'Password',
+        note: 'PASSWORD · ARCHIVIO CIFRATO',
+        home: {
+          title: 'Tieni le tue credenziali in ordine e al sicuro',
+          description: 'Conserva nomi utente, password, segreti e dati di accesso in un archivio cifrato. Organizzali per profilo, cartella, progetto, cliente o uso personale.',
+          list: [
+            {
+              title: 'Crittografia sul tuo dispositivo',
+              icon: 'lock'
+            },
+            {
+              title: 'Organizzazione su misura',
+              icon: 'folder'
+            },
+            {
+              title: 'Copia senza mostrare la password',
+              icon: 'near_me'
+            },
+            {
+              title: 'Integrazione con SSH/SFTP',
+              icon: 'dns'
+            },
+          ]
+        },
+        security: {
+          title: 'Una sola password principale protegge il tuo archivio',
+          description: 'La password principale è distinta da quella del tuo account Slay. Serve a cifrare e decifrare l’archivio in locale sul tuo dispositivo.',
+          note: 'SICUREZZA',
+          safety: {
+            title: 'Crittografia prima del salvataggio',
+            description: 'Nomi utente, URL, password, segreti e descrizioni vengono cifrati sul tuo dispositivo prima di essere salvati. Slay non può leggerne il contenuto in chiaro.',
+            list: ['Il tuo dispositivo', 'Dati cifrati', 'Server Slay'],
+            notice: {
+              title: 'COME VENGONO SALVATE LE CARTELLE',
+              description: 'I nomi delle cartelle e la loro gerarchia vengono salvati in chiaro sui server di Slay.'
+            },
+          },
+          features: {
+            title: 'Una password per tutti i profili',
+            list: ['Almeno 8 caratteri', 'Da inserire due volte durante la configurazione', 'Una sola password principale per tutti i profili', 'Distinta dalla password del tuo account Slay'],
+            notice: {
+              title: 'Hai dimenticato la password principale? Usa il codice di recupero',
+              description: 'Quando crei la password principale, Slay ti invia un codice di recupero via email. Usalo per impostare una nuova password principale e accedere di nuovo all’archivio esistente.'
+            }
+          },
+          notice: {
+            title: 'CONSERVA LA PASSWORD E IL CODICE',
+            description: 'Se perdi sia la password principale sia il codice di recupero, nessuno, nemmeno Slay, può recuperare l’archivio.'
+          }
+        },
+        steps: {
+          title: 'Dalla configurazione alla credenziale che cerchi',
+          note: 'COME FUNZIONA',
+          list: [
+            {
+              title: 'Sblocca il tuo archivio',
+              description: 'Inserisci la password principale per accedere alle voci cifrate.'
+            },
+            {
+              title: 'Aggiungi e organizza',
+              description: 'Salva un nome utente, un URL, una password o un segreto e aggiungi una descrizione, se vuoi.'
+            },
+            {
+              title: 'Trova e copia',
+              description: 'Cerca la voce e copia il dato che ti serve senza mostrare la password.'
+            },
+          ],
+          notice: {
+            title: 'Tutti i dati di accesso in un solo posto',
+            description: 'Tieni i dati di accesso personali e di lavoro in un unico archivio cifrato, così non devi cercarli tra note, documenti, messaggi e file.',
+            path: 'Note / Documenti / Messaggi / File',
+            code: 'Slay Passwords'
+          }
+        },
+        organize: {
+          title: 'Organizza le credenziali come preferisci',
+          description: 'Dividi le credenziali per profilo e usa cartelle e sottocartelle all’interno di ciascun profilo. Usa la ricerca per trovare la voce o la cartella che ti serve.',
+          note: 'ORGANIZZAZIONE E RICERCA',
+          types: [
+            {
+              title: 'Profili',
+              description: 'Lavoro · Progetto del cliente · Personale'
+            },
+            {
+              title: 'Cartelle e sottocartelle',
+              description: 'Staging · Produzione · Server · Personale'
+            },
+            {
+              title: 'Voci',
+              description: 'API di staging · Database · Accesso SSH'
+            },
+          ],
+          examples: [
+            {
+              title: 'Cartelle e sottocartelle',
+              description: 'Esplora le sottocartelle e gestiscile direttamente nell’archivio.'
+            },
+            {
+              title: 'Un profilo per ogni gruppo di credenziali',
+              list: ['Lavoro', 'Progetto del cliente', 'Personale']
+            },
+            {
+              title: 'Cerca tra i dati delle voci',
+              description: 'Cerca per nome, URL, nome utente o descrizione.'
+            },
+          ],
+          contexts: [
+            {
+              title: 'Credenziali dedicate a ogni contesto',
+              description: [
+                'Ogni profilo di lavoro di Slay conserva le proprie voci. Una sola password principale sblocca l’archivio in tutti i profili dello stesso account Slay.',
+                'Usa cartelle e sottocartelle per organizzare le voci per progetto, cliente, ambiente o uso personale.'
+              ]
+            },
+            {
+              title: 'Cerca per nome, URL, nome utente o descrizione',
+              description: [
+                'Puoi cercare in tutte le cartelle del profilo corrente. La ricerca per cartella ti aiuta a orientarti nella struttura dell’archivio.',
+                'La ricerca non esamina il contenuto delle password.'
+              ]
+            },
+          ],
+          instructions: [
+            {
+              title: 'Copia senza mostrare la password',
+              description: 'Copia la password nascosta direttamente negli appunti.'
+            },
+            {
+              title: 'Mostra la password quando serve',
+              description: 'Usa l’icona a forma di occhio quando vuoi vedere la password.'
+            },
+            {
+              title: 'Cerca senza esporre i segreti',
+              description: 'La ricerca non include il contenuto delle password.'
+            },
+          ],
+        },
+        integration: {
+          title: 'Usa le credenziali salvate per SSH/SFTP',
+          description: 'Salva una password o una passphrase mentre crei una connessione SSH/SFTP oppure riutilizza una credenziale già salvata nella sezione «Password».',
+          note: 'INTEGRAZIONE SSH/SFTP',
+          notice: 'I file delle chiavi private SSH restano sul tuo computer. Slay conserva solo i percorsi locali dei file.',
+          connectionsList: ['Password', 'Server'],
+          list: [
+            {
+              title: 'Salva le credenziali mentre ti connetti',
+              steps: ['Crea una connessione SSH/SFTP', 'Salva la credenziale nella sezione «Password»', 'Scegli una cartella'],
+            },
+            {
+              title: 'Riutilizza le credenziali già salvate',
+              steps: ['Voce già salvata', 'Crea una connessione SSH/SFTP', 'Seleziona la credenziale salvata'],
+            },
+          ]
+        },
+        faq: {
+          title: 'Domande frequenti',
+          note: 'DOMANDE E RISPOSTE',
+          description: 'Come funziona il tuo archivio cifrato in Slay.',
+          list: [
+            {
+              title: 'Cosa posso conservare nella sezione «Password»?',
+              description: 'Puoi salvare nomi utente, URL, password, segreti e dati di accesso. Assegna un nome a ogni voce e aggiungi una descrizione se ti serve. Organizza le credenziali personali e di lavoro in un unico archivio cifrato.',
+            },
+            {
+              title: 'Slay può leggere le password che ho salvato?',
+              description: 'No. Nomi utente, URL, password, segreti e descrizioni vengono cifrati sul tuo dispositivo prima di essere salvati. Slay non può leggerne il contenuto in chiaro.',
+            },
+            {
+              title: 'Che cos’è la password principale?',
+              description: 'Serve a cifrare e decifrare l’archivio in locale. È distinta dalla password del tuo account Slay, contiene almeno 8 caratteri e sblocca l’archivio in tutti i profili del tuo account.',
+            },
+            {
+              title: 'Cosa faccio se dimentico la password principale?',
+              description: 'Usa il codice di recupero che hai ricevuto via email quando hai creato la password principale. Potrai impostarne una nuova e recuperare l’accesso all’archivio. Se perdi sia la password principale sia il codice di recupero, nessuno può recuperare l’archivio.',
+            },
+            {
+              title: 'Posso copiare una password senza mostrarla?',
+              description: 'Sì. Puoi copiare la password nascosta direttamente negli appunti. Usa l’icona a forma di occhio quando vuoi vedere la password.',
+            },
+            {
+              title: 'Come funzionano i profili e le cartelle nella sezione «Password»?',
+              description: 'Ogni profilo di lavoro ha le proprie voci. Usa cartelle e sottocartelle per organizzare le credenziali per progetto, cliente, ambiente o uso personale. Una sola password principale sblocca l’archivio in tutti i profili.',
+            },
+            {
+              title: 'Le chiavi private SSH vengono caricate sul server?',
+              description: 'No. I file delle chiavi private SSH restano sul tuo computer. Slay conserva solo i percorsi locali. Puoi salvare password e passphrase nella sezione «Password».',
+            },
+          ],
+        },
+        cta: {
+          title: 'Tieni a portata di mano le credenziali che ti servono',
+          subtitle: 'Conserva e organizza le credenziali di lavoro, dei progetti, dei server e quelle personali nel tuo archivio cifrato in Slay.',
+        },
+      },
     }
   },
   components: {
@@ -879,5 +1074,6 @@ export default {
     monthly: 'mensile',
     semiannually: 'ogni 6 mesi',
     annually: 'annuale',
+    option: 'OPZIONE',
   },
 }

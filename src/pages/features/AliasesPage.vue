@@ -1805,6 +1805,7 @@ const faqList = computed(() => {
         code {
           padding: 10px 0;
           border-bottom: 1px solid #2C7773;
+          word-break: break-word;
 
           @media (min-width: 77.5em) {
             padding: 20px 0;

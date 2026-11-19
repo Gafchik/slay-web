@@ -53,6 +53,15 @@
                     :to="localeTo('console_alias')"
                   />
                 </q-item>
+                <q-item class="q-pa-none">
+                  <q-btn
+                    flat
+                    dense
+                    class="btn-link"
+                    :label="t('pages.features.passwords.title')"
+                    :to="localeTo('passwords')"
+                  />
+                </q-item>
               </q-list>
             </div>
             <div class="col">

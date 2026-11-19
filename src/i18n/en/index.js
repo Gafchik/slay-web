@@ -607,6 +607,201 @@ export default {
           command: 'slay run your-next-command'
         }
       },
+      passwords: {
+        title: 'Passwords',
+        note: "PASSWORDS · ENCRYPTED VAULT",
+        home: {
+          title: 'Keep every credential organized and protected',
+          description: 'Store logins, passwords, secrets, and access details in an encrypted vault — organized by profile, folder, project, client, or personal use.',
+          list: [
+            {
+              title: 'Encrypted on your device',
+              icon: 'lock'
+            },
+            {
+              title: 'Organized your way',
+              icon: 'folder'
+            },
+            {
+              title: 'Copy without revealing',
+              icon: 'near_me'
+            },
+            {
+              title: 'Connected to SSH/SFTP',
+              icon: 'dns'
+            },
+          ]
+        },
+        security: {
+          title: 'Your vault is protected by one Master Password',
+          description: 'Your Master Password is separate from your Slay account password. It is used to encrypt and decrypt your vault locally on your device.',
+          note: 'SECURITY',
+          safety: {
+            title: 'Encrypted before storage',
+            description: 'Logins, URLs, passwords, secrets, and descriptions are encrypted on your device before storage. Slay cannot read their plaintext contents.',
+            list: ['Your device', 'Encrypted data', 'Slay server'],
+            notice: {
+              title: 'TRANSPARENCY NOTE',
+              description: 'Folder names and folder hierarchy are stored on Slay’s servers in plain form.'
+            },
+          },
+          features: {
+            title: 'One password. Every profile.',
+            list: ['Minimum 8 characters', 'Entered twice during setup', 'One Master Password across all profiles', 'Separate from your Slay account password'],
+            notice: {
+              title: 'Forgot it? Use your recovery code',
+              description: 'Slay emails a recovery code when the Master Password is created. Use it to create a new Master Password and restore access to the existing vault.'
+            }
+          },
+          notice: {
+            title: 'KEEP IT SAFE',
+            description: 'If you lose both your Master Password and recovery code, no one — including Slay — can recover the vault.'
+          }
+        },
+        steps: {
+          title: 'From setup to the credential you need',
+          note: 'HOW IT WORKS',
+          list: [
+            {
+              title: 'Unlock your vault',
+              description: 'Enter your Master Password to access your encrypted entries.'
+            },
+            {
+              title: 'Add and organize',
+              description: 'Save a login, URL, password or secret, and optional description.'
+            },
+            {
+              title: 'Find and copy',
+              description: 'Search for the entry and copy the value you need — without revealing the password.'
+            },
+          ],
+          notice: {
+            title: 'One place instead of scattered credentials',
+            description: 'Keep work and personal access details in one encrypted vault instead of spreading them across notes, documents, messages, and files.',
+            path: 'Notes / Docs / Messages / Files',
+            code: 'Slay Passwords'
+          }
+        },
+        organize: {
+          title: 'Organize credentials your way',
+          description: 'Separate credentials by profile, then use folders and subfolders inside each working set. Search when you need a specific entry or folder.',
+          note: 'ORGANIZE & FIND',
+          types: [
+            {
+              title: 'Profiles',
+              description: 'Work · Client Project · Personal'
+            },
+            {
+              title: 'Folders & subfolders',
+              description: 'Staging · Production · Servers · Personal'
+            },
+            {
+              title: 'Entries',
+              description: 'Staging API · Database · SSH Access'
+            },
+          ],
+          examples: [
+            {
+              title: 'Folders & subfolders',
+              description: 'Navigate nested folders and manage them in place.'
+            },
+            {
+              title: 'One profile for each working set',
+              list: ['Work', 'Client Project', 'Personal']
+            },
+            {
+              title: 'Find the entry, not the secret',
+              description: 'Search by Name, URL, Login, or Description.'
+            },
+          ],
+          contexts: [
+            {
+              title: 'A working set for every context',
+              description: [
+                'Each Slay working profile keeps its own set of password entries. One Master Password unlocks the vault across all profiles in the same Slay account.',
+                'Use folders and nested subfolders to organize entries by project, client, environment, or personal use.'
+              ]
+            },
+            {
+              title: 'Search by Name, URL, Login, or Description',
+              description: [
+                'Search across all folders in the current profile. Folder search helps you navigate the vault structure.',
+                'Search does not inspect password contents.'
+              ]
+            },
+          ],
+          instructions: [
+            {
+              title: 'Copy without revealing',
+              description: 'Copy a masked password directly to your clipboard.'
+            },
+            {
+              title: 'Reveal when needed',
+              description: 'Use the eye icon only when you need to see the value.'
+            },
+            {
+              title: 'Search without exposing secrets',
+              description: 'Password contents are not included in search.'
+            },
+          ],
+        },
+        integration: {
+          title: 'Credentials and SSH/SFTP work together',
+          description: 'Save a password or passphrase while creating an SSH/SFTP connection — or reuse a credential you already saved in Passwords.',
+          note: 'SSH/SFTP INTEGRATION',
+          notice: 'SSH private key files stay on your computer. Slay stores only their local file paths.',
+          connectionsList: ['Passwords', 'Servers'],
+          list: [
+            {
+              title: 'Save as you connect',
+              steps: ['Create SSH/SFTP connection', 'Save credential to Passwords', 'Choose folder'],
+            },
+            {
+              title: 'Reuse what you already saved',
+              steps: ['Existing password entry', 'Create SSH/SFTP connection', 'Select saved credential'],
+            },
+          ]
+        },
+        faq: {
+          title: 'Frequently asked questions',
+          note: 'COMMON QUESTIONS',
+          description: 'The details behind your encrypted Slay vault.',
+          list: [
+            {
+              title: 'What can I store in Passwords?',
+              description: 'Save logins, URLs, passwords, secrets, and access details, with a name and optional description. Organize work and personal credentials in one encrypted vault.',
+            },
+            {
+              title: 'Can Slay read my saved passwords?',
+              description: 'No. Logins, URLs, passwords, secrets, and descriptions are encrypted on your device before storage. Slay cannot read their plaintext contents.',
+            },
+            {
+              title: 'What is the Master Password?',
+              description: 'It encrypts and decrypts your vault locally. It is separate from your Slay account password, has at least 8 characters, and unlocks the vault across all profiles in your account.',
+            },
+            {
+              title: 'What if I forget my Master Password?',
+              description: 'Use the recovery code emailed when you created it to set a new Master Password and restore vault access. If you lose both your Master Password and recovery code, no one can recover the vault.',
+            },
+            {
+              title: 'Can I copy a password without revealing it?',
+              description: 'Yes. Copy a masked password directly to your clipboard. Use the eye icon only when you need to see the value.',
+            },
+            {
+              title: 'How do Passwords work with profiles and folders?',
+              description: 'Each working profile has its own entries. Use folders and subfolders for projects, clients, environments, or personal use. One Master Password unlocks the vault across all profiles.',
+            },
+            {
+              title: 'Are SSH private keys uploaded?',
+              description: 'No. SSH private key files stay on your computer. Slay stores only their local file paths; passwords and passphrases can be saved in Passwords.',
+            },
+          ],
+        },
+        cta: {
+          title: 'Keep the credentials you need within reach',
+          subtitle: 'Store and organize work, project, server, and personal credentials in your encrypted Slay vault.',
+        },
+      }
     },
   },
   components: {
@@ -880,5 +1075,6 @@ export default {
     monthly: 'monthly',
     semiannually: 'semiannually',
     annually: 'annually',
+    option: 'OPTION'
   },
 }

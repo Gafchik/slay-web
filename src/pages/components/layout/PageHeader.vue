@@ -29,7 +29,8 @@
   const isProjectsManagerRoute = computed(() => route.name === localeRouteName('projects_manager'))
   const isLauncherWorkspaceRoute = computed(() => route.name === localeRouteName('launcher_workspace'))
   const isConsoleAliasRoute = computed(() => route.name === localeRouteName('console_alias'))
-  const isFeaturesRoute = computed(() => isProjectsManagerRoute.value || isLauncherWorkspaceRoute.value|| isConsoleAliasRoute.value)
+  const isPasswordsRoute = computed(() => route.name === localeRouteName('passwords'))
+  const isFeaturesRoute = computed(() => isProjectsManagerRoute.value || isLauncherWorkspaceRoute.value|| isConsoleAliasRoute.value || isPasswordsRoute)
   const isPricingRoute = computed(() => route.name === localeRouteName('pricing'))
   const isFaqRoute = computed(() => route.name === localeRouteName('faq'))
   const isDesktop = computed(() => $q.screen.width >= 1240)
@@ -138,6 +139,23 @@
                     >
                       <span>
                         {{ t('pages.features.consoleAliases.title') }}
+                      </span>
+                    </q-btn>
+                  </q-item-section>
+                </q-item>
+                <q-item
+                  clickable
+                  v-close-popup
+                >
+                  <q-item-section>
+                    <q-btn
+                      unelevated
+                      class="btn-link features-menu__link"
+                      :class="{ 'features-menu__link--active': isPasswordsRoute }"
+                      :to="localeTo('passwords')"
+                    >
+                      <span>
+                        {{ t('pages.features.passwords.title') }}
                       </span>
                     </q-btn>
                   </q-item-section>
