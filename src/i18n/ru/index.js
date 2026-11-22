@@ -505,8 +505,7 @@ export default {
           notice: 'Если алиас меняет папку или окружение текущего терминала (cd, nvm use, export), нужна shell-интеграция Slay. Приложение устанавливает её само — после установки один раз откройте новое окно терминала. Синтаксис цепочки зависит от оболочки: в Windows PowerShell 5.1 нет &&.',
           card: {
             title: 'СОХРАНЁННАЯ КОМАНДА',
-            command: 'cd ~/Projects/shop && npm run build && scp -r dist deploy@staging.shop.example.com:/var/www/shop/',
-            list: [
+            command: "cd ~/Projects/shop && npm run build && scp -r dist deploy{'@'}staging.shop.example.com:/var/www/shop/",            list: [
               {
                 title: 'Алиас',
                 command: 'release-staging',

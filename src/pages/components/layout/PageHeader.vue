@@ -290,6 +290,28 @@
             >
               {{ t('pages.features.launcherWorkspace.title') }}
             </q-btn>
+            <q-btn
+              flat
+              rounded
+              no-caps
+              align="left"
+              class="mobile-menu__link mobile-menu__sublink full-width"
+              :to="localeTo('console_alias')"
+              @click="closeMobileMenu"
+            >
+              {{ t('pages.features.consoleAliases.title') }}
+            </q-btn>
+            <q-btn
+              flat
+              rounded
+              no-caps
+              align="left"
+              class="mobile-menu__link mobile-menu__sublink full-width"
+              :to="localeTo('passwords')"
+              @click="closeMobileMenu"
+            >
+              {{ t('pages.features.passwords.title') }}
+            </q-btn>
           </div>
         </q-slide-transition>
         <q-btn

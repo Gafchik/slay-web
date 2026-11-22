@@ -506,8 +506,7 @@ export default {
           notice: 'If an alias changes the folder or environment of the current terminal (cd, nvm use, export), it needs Slay shell integration. The desktop app installs it automatically — open a new terminal window once after installation. Chain syntax depends on the shell: Windows PowerShell 5.1 has no &&.',
           card: {
             title: 'SAVED COMMAND',
-            command: 'cd ~/Projects/shop && npm run build && scp -r dist deploy@staging.shop.example.com:/var/www/shop/',
-            list: [
+            command: "cd ~/Projects/shop && npm run build && scp -r dist deploy{'@'}staging.shop.example.com:/var/www/shop/",            list: [
               {
                 title: 'Alias',
                 command: 'release-staging',
