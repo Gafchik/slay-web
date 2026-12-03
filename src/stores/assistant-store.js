@@ -28,6 +28,7 @@ export const useAssistantStore = defineStore('useAssistantStore', () => {
   const isOpen = ref(false)
   const isSending = ref(false)
   const hasSendError = ref(false)
+  const sendErrorMessage = ref('')
   const hasUnreadReply = ref(false)
   const draft = ref('')
   const conversationId = ref(stored?.conversationId || null)
@@ -64,6 +65,7 @@ export const useAssistantStore = defineStore('useAssistantStore', () => {
     if (!content || isSending.value) return
 
     hasSendError.value = false
+    sendErrorMessage.value = ''
     messages.value.push({ role: 'user', content })
     draft.value = ''
     isSending.value = true
@@ -78,10 +80,11 @@ export const useAssistantStore = defineStore('useAssistantStore', () => {
       conversationId.value = data.conversation_id
       messages.value.push({ role: 'assistant', content: data.answer })
       hasUnreadReply.value = true
-    } catch {
+    } catch (error) {
       messages.value.pop()
       draft.value = content
       hasSendError.value = true
+      sendErrorMessage.value = error.response?.data?.message || ''
     } finally {
       isSending.value = false
       persist()
@@ -90,6 +93,7 @@ export const useAssistantStore = defineStore('useAssistantStore', () => {
 
   const reset = () => {
     hasSendError.value = false
+    sendErrorMessage.value = ''
     hasUnreadReply.value = false
     conversationId.value = null
     messages.value = []
@@ -100,6 +104,7 @@ export const useAssistantStore = defineStore('useAssistantStore', () => {
     isOpen,
     isSending,
     hasSendError,
+    sendErrorMessage,
     hasUnreadReply,
     draft,
     conversationId,

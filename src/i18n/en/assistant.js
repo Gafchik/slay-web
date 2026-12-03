@@ -8,6 +8,7 @@ export default {
     status: 'AI-powered',
     greeting: "Hi! I can help with SLAY features, plans, setup, and everyday use.",
     placeholder: 'Ask a question...',
+    sendError: "Couldn't send your question. Check your connection and try again.",
     suggestions: [
       'What can I do with SLAY?',
       'How does the free trial work?',

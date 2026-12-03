@@ -8,6 +8,7 @@ export default {
     status: "Basato sull'IA",
     greeting: "Ciao! Posso aiutarti con le funzionalità, i piani, la configurazione e l'uso quotidiano di SLAY.",
     placeholder: 'Fai una domanda...',
+    sendError: 'Impossibile inviare la domanda. Controlla la connessione e riprova.',
     suggestions: [
       'Cosa posso fare con SLAY?',
       'Come funziona la prova gratuita?',

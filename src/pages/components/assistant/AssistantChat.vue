@@ -107,6 +107,10 @@ const pickSuggestion = (text) => {
       </div>
     </div>
 
+    <div v-if="assistantStore.hasSendError" class="assistant-panel__error" role="alert">
+      {{ assistantStore.sendErrorMessage || t('assistant.sendError') }}
+    </div>
+
     <form class="assistant-panel__foot" @submit.prevent="submit">
       <textarea
         v-model="assistantStore.draft"
@@ -244,6 +248,25 @@ const pickSuggestion = (text) => {
             font-size: 1.25rem;
             line-height: 1.625rem;
           }
+        }
+      }
+
+      &__error {
+        flex: none;
+        padding: 0 16px;
+        margin-top: 12px;
+        font-size: 0.75rem;
+        line-height: 1.125rem;
+        color: #E47D86;
+
+        @media (min-width: 77.5em) {
+          font-size: 0.875rem;
+          line-height: 1.25rem;
+        }
+
+        @media (min-width: 120em) {
+          font-size: 1rem;
+          line-height: 1.5rem;
         }
       }
 
