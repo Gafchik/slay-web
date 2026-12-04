@@ -34,8 +34,7 @@ export default {
     continue: 'Continue',
   },
   inputData: {
-    firstName: 'First name',
-    lastName: 'Last name',
+    firstName: 'Name',
     email: 'Email',
     password: 'Password',
     passwordConfirmation: 'Confirm password',

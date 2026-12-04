@@ -25,8 +25,7 @@ const { t } = useI18n()
             <p>We may collect the following types of information:</p>
             <p>Account Information</p>
             <ul>
-              <li>First name;</li>
-              <li>Last name;</li>
+              <li>Name;</li>
               <li>Email address.</li>
             </ul>
             <p>Authentication Data</p>

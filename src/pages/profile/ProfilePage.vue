@@ -143,7 +143,6 @@
     if (success) {
       await updateUserDataRequest({
         first_name: user.value.first_name,
-        last_name: user.value.first_name,
         email: user.value.email,
         password: password.value ?? null,
         password_confirmation: passwordConfirmation.value ?? null,
@@ -237,28 +236,6 @@
                   outlined
                   :readonly="readonly"
                   v-model="user.first_name"
-                  label-color="white"
-                  color="white"
-                  bg-color="rgba(255, 255, 255, 0.1)"
-                  class="auto-field q-ma-none q-mb-md"
-                  :rules="[(val) => !!val || t('validation.required')]"
-                />
-              </div>
-            </div>
-
-            <!-- Last Name -->
-            <div class="row items-center justify-between">
-              <div class="col-auto q-mr-lg">
-                <q-icon name="person" color="white" class="q-mr-sm" size="lg"/>
-                {{ t('inputData.lastName')}}
-              </div>
-              <div class="col">
-                <q-input
-                  dense
-                  outlined
-                  dark
-                  :readonly="readonly"
-                  v-model="user.last_name"
                   label-color="white"
                   color="white"
                   bg-color="rgba(255, 255, 255, 0.1)"

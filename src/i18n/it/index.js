@@ -33,7 +33,6 @@ export default {
   },
   inputData: {
     firstName: 'Nome',
-    lastName: 'Cognome',
     email: 'Email',
     password: 'Password',
     passwordConfirmation: 'Conferma la password',

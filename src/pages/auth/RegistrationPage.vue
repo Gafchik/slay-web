@@ -6,18 +6,15 @@ import { useLocaleRoute } from 'src/composables/useLocaleRoute'
 import { useAuthStore } from 'stores/auth-store.js'
 
 const authStore = useAuthStore()
-const {registerRequest, loginGoggleRequest} = authStore
-
-import googleLogo from 'assets/google_logo.png'
+const {registerRequest} = authStore
 
 const { t } = useI18n()
 const { localeTo } = useLocaleRoute()
 
 const firstName = ref('')
-const lastName = ref('')
 const email = ref('')
 const password = ref('')
-const passwordConfirmation = ref('')
+const showPassword = ref(false)
 const form = ref(null)
 const agreeTos = ref(false)
 
@@ -28,10 +25,8 @@ const onSubmit = async () => {
   if (success) {
     const result = await registerRequest({
       first_name: firstName.value,
-      last_name: lastName.value,
       email: email.value,
-      password: password.value,
-      password_confirmation: passwordConfirmation.value
+      password: password.value
     })
     if (result?.success) {
       window.location.href = '/'
@@ -60,24 +55,6 @@ const onSubmit = async () => {
             class="btn-glass auto-field q-mb-sm"
             v-model="firstName"
             :label="t('inputData.firstName')"
-            :rules="[val => !!val || t('validation.required')]"
-          >
-            <template v-slot:prepend>
-              <q-icon name="person" color="white" />
-            </template>
-          </q-input>
-
-          <!-- Last Name -->
-          <q-input
-            dark
-            rounded
-            outlined
-            lazy-rules
-            color="white"
-            label-color="white"
-            class="btn-glass auto-field q-mb-sm"
-            v-model="lastName"
-            :label="t('inputData.lastName')"
             :rules="[val => !!val || t('validation.required')]"
           >
             <template v-slot:prepend>
@@ -118,7 +95,8 @@ const onSubmit = async () => {
             class="btn-glass auto-field q-mb-sm"
             v-model="password"
             :label="t('inputData.password')"
-            type="password"
+            :type="showPassword ? 'text' : 'password'"
+            autocomplete="new-password"
             :rules="[
             val => !!val || t('validation.required'),
             val => val.length >= 8 || t('validation.minLength', { min: 8 })
@@ -127,27 +105,13 @@ const onSubmit = async () => {
             <template v-slot:prepend>
               <q-icon name="lock" color="white" />
             </template>
-          </q-input>
-
-          <!-- Password Confirmation -->
-          <q-input
-            dark
-            rounded
-            outlined
-            lazy-rules
-            color="white"
-            label-color="white"
-            class="btn-glass auto-field q-mb-sm"
-            v-model="passwordConfirmation"
-            :label="t('inputData.passwordConfirmation')"
-            type="password"
-            :rules="[
-            val => !!val || t('validation.required'),
-            val => val === password || t('validation.passwordMismatch')
-          ]"
-          >
-            <template v-slot:prepend>
-              <q-icon name="lock" color="white" />
+            <template v-slot:append>
+              <q-icon
+                :name="showPassword ? 'visibility_off' : 'visibility'"
+                color="white"
+                class="cursor-pointer"
+                @click="showPassword = !showPassword"
+              />
             </template>
           </q-input>
 
@@ -183,21 +147,6 @@ const onSubmit = async () => {
               :label="t('buttons.signUp')"
               unelevated
             />
-            <q-btn
-              @click="loginGoggleRequest"
-              outline
-              rounded
-              class="btn-glass"
-              color="white"
-              size="md"
-            >
-              <q-avatar class="google-logo" left>
-                <img
-                  :src="googleLogo"
-                  alt="Google"
-                />
-              </q-avatar>
-            </q-btn>
           </div>
 
           <div class="row justify-center q-mt-lg text-primary">
@@ -235,10 +184,5 @@ const onSubmit = async () => {
     span {
       line-height: 140%;
     }
-  }
-
-  .google-logo {
-    width: 24px;
-    height: 24px;
   }
 </style>
