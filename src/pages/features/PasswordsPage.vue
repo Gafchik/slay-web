@@ -68,9 +68,9 @@
 <template>
   <q-page :data-locale="language">
     <section class="section section-home">
-      <div class="section__body">
-        <div class="container">
-          <div class="container-fluid">
+      <div class="container">
+        <div class="container-fluid">
+          <div class="section__body">
             <div class="section__head q-pb-xl">
                 <span class="note q-mb-lg">
                   {{ t('pages.features.passwords.note') }}
@@ -109,9 +109,9 @@
     </section>
 
     <section class="section section-security">
-      <div class="section__body">
-        <div class="container">
-          <div class="container-fluid">
+      <div class="container">
+        <div class="container-fluid">
+          <div class="section__body">
             <div class="section__head q-mb-lg">
               <span class="note q-mb-lg">
                 {{ t('pages.features.passwords.security.note') }}
@@ -190,9 +190,9 @@
     </section>
 
     <section class="section section-steps">
-      <div class="section__body">
-        <div class="container">
-          <div class="container-fluid">
+      <div class="container">
+        <div class="container-fluid">
+          <div class="section__body">
             <div class="section__head q-mb-xl">
               <span class="note q-mb-md">
                 {{ t('pages.features.passwords.steps.note') }}
@@ -242,9 +242,9 @@
     </section>
 
     <section class="section section-organize">
-      <div class="section__body">
-        <div class="container">
-          <div class="container-fluid">
+      <div class="container">
+        <div class="container-fluid">
+          <div class="section__body">
             <div class="section__head q-mb-xl">
               <span class="note q-mb-md">
                 {{ t('pages.features.passwords.organize.note') }}
@@ -331,9 +331,9 @@
     </section>
 
     <section class="section section-integration">
-      <div class="section__body">
-        <div class="container">
-          <div class="container-fluid">
+      <div class="container">
+        <div class="container-fluid">
+          <div class="section__body">
             <div class="section__head q-mb-xl">
               <span class="note q-mb-md">
                 {{ t('pages.features.passwords.integration.note') }}
@@ -431,9 +431,9 @@
     </section>
 
     <section class="section section-cta">
-      <div class="section__body">
-        <div class="container">
-          <div class="container-fluid">
+      <div class="container">
+        <div class="container-fluid">
+          <div class="section__body">
             <div class="section__main column justify-center items-center">
               <h1 class="section__title q-mb-md">
                 {{t('pages.features.passwords.cta.title')}}
@@ -457,18 +457,42 @@
 
 <style scoped lang="scss">
   .section {
+    padding: 40px 0;
+
+    @media (min-width: 77.5em) {
+      padding: 80px 0;
+    }
+
+    @media (min-width: 158.5em) {
+      padding: 100px 0;
+    }
+  }
+
+  .note {
+    &:before {
+      display: none;
+
+      @media (min-width: 64em) {
+        display: inline-block;
+      }
+
+      @media (min-width: 158.5em) {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .section {
+    &__description {
+      color: #A9B9BC;
+    }
+
     &-home {
       position: relative;
-      padding: 60px 0 20px;
       background: radial-gradient(79.06% 35.36% at 75% 25%, #06364D 0%, #011C37 100%);
 
       @media (min-width: 77.5em) {
         min-height: 100vh;
-        padding: 80px 0;
-      }
-
-      @media (min-width: 158.5em) {
-        padding: 100px 0;
       }
 
       img {
@@ -548,15 +572,6 @@
     &-security {
       position: relative;
       background-color: #06273B;
-      padding: 40px 0;
-
-      @media (min-width: 77.5em) {
-        padding: 80px 0;
-      }
-
-      @media (min-width: 158.5em) {
-        padding: 100px 0;
-      }
 
       .col {
         flex: 100%;
@@ -851,16 +866,6 @@
     }
 
     &-steps {
-      padding: 40px 0;
-
-      @media (min-width: 77.5em) {
-        padding: 80px 0;
-      }
-
-      @media (min-width: 158.5em) {
-        padding: 100px 0;
-      }
-
       .section {
         &__head {
           @media (min-width: 77.5em) {
@@ -1106,16 +1111,6 @@
     }
 
     &-organize {
-      padding: 40px 0;
-
-      @media (min-width: 77.5em) {
-        padding: 80px 0;
-      }
-
-      @media (min-width: 158.5em) {
-        padding: 100px 0;
-      }
-
       img {
         width: 100%;
         height: auto;
@@ -1421,16 +1416,7 @@
     }
 
     &-integration {
-      padding: 40px 0;
       background: #06273B;
-
-      @media (min-width: 77.5em) {
-        padding: 80px 0;
-      }
-
-      @media (min-width: 158.5em) {
-        padding: 100px 0;
-      }
 
       .section {
         &__foot {
@@ -1641,15 +1627,6 @@
 
     &-faq {
       position: relative;
-      padding: 40px 0;
-
-      @media (min-width: 77.5em) {
-        padding: 80px 0;
-      }
-
-      @media (min-width: 158.5em) {
-        padding: 100px 0;
-      }
 
       &:before {
         content: '';
@@ -1792,24 +1769,7 @@
     &-cta {
       position: relative;
       background: #1A585A;
-      padding: 40px 0;
       text-align: center;
-
-      @media (min-width: 48em) {
-        padding: 60px 0;
-      }
-
-      @media (min-width: 64em) {
-        padding: 80px 0;
-      }
-
-      @media (min-width: 77.5em) {
-        padding: 100px 0;
-      }
-
-      @media (min-width: 158.5em) {
-        padding: 120px 0;
-      }
 
       &:before {
         content: '';
@@ -1822,7 +1782,7 @@
         width: 155px;
         height: calc(100% - 40px);
         margin: auto;
-        background: url("../../assets/images/features/projects/Decor-1.png") center / cover no-repeat;
+        background: url("../../assets/images/features/projects/Decor-1.png") center right / cover no-repeat;
         pointer-events: none;
 
         @media (min-width: 64em) {
@@ -1834,31 +1794,13 @@
           height: calc(100% - 80px);
         }
 
-        @media (min-width: 100em) {
+        @media (min-width: 90em) {
           width: 180px;
         }
 
         @media (min-width: 158.5em) {
           width: 220px;
         }
-      }
-    }
-
-    &__description {
-      color: #A9B9BC;
-    }
-  }
-
-  .note {
-    &:before {
-      display: none;
-
-      @media (min-width: 64em) {
-        display: inline-block;
-      }
-
-      @media (min-width: 158.5em) {
-        font-size: 1.25rem;
       }
     }
   }

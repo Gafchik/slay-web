@@ -93,6 +93,11 @@ const makeChildren = (prefix = '') => [
     name: `${prefix}passwords`,
     component: () => import('pages/features/PasswordsPage.vue'),
   },
+  {
+    path: 'servers',
+    name: `${prefix}servers`,
+    component: () => import('pages/features/ServersPage.vue'),
+  },
 ]
 
 const localizedRoutes = Object.values(LOCALES).map((locale) => {

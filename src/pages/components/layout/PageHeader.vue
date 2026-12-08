@@ -30,7 +30,14 @@
   const isLauncherWorkspaceRoute = computed(() => route.name === localeRouteName('launcher_workspace'))
   const isConsoleAliasRoute = computed(() => route.name === localeRouteName('console_alias'))
   const isPasswordsRoute = computed(() => route.name === localeRouteName('passwords'))
-  const isFeaturesRoute = computed(() => isProjectsManagerRoute.value || isLauncherWorkspaceRoute.value|| isConsoleAliasRoute.value || isPasswordsRoute)
+  const isServersRoute = computed(() => route.name === localeRouteName('servers'))
+  const isFeaturesRoute = computed(() =>
+    isProjectsManagerRoute.value ||
+    isLauncherWorkspaceRoute.value ||
+    isConsoleAliasRoute.value ||
+    isPasswordsRoute.value ||
+    isServersRoute.value
+  )
   const isPricingRoute = computed(() => route.name === localeRouteName('pricing'))
   const isFaqRoute = computed(() => route.name === localeRouteName('faq'))
   const isDesktop = computed(() => $q.screen.width >= 1240)
@@ -156,6 +163,23 @@
                     >
                       <span>
                         {{ t('pages.features.passwords.title') }}
+                      </span>
+                    </q-btn>
+                  </q-item-section>
+                </q-item>
+                <q-item
+                  clickable
+                  v-close-popup
+                >
+                  <q-item-section>
+                    <q-btn
+                      unelevated
+                      class="btn-link features-menu__link"
+                      :class="{ 'features-menu__link--active': isServersRoute }"
+                      :to="localeTo('servers')"
+                    >
+                      <span>
+                        {{ t('pages.features.servers.title') }}
                       </span>
                     </q-btn>
                   </q-item-section>
@@ -311,6 +335,17 @@
               @click="closeMobileMenu"
             >
               {{ t('pages.features.passwords.title') }}
+            </q-btn>
+            <q-btn
+              flat
+              rounded
+              no-caps
+              align="left"
+              class="mobile-menu__link mobile-menu__sublink full-width"
+              :to="localeTo('servers')"
+              @click="closeMobileMenu"
+            >
+              {{ t('pages.features.servers.title') }}
             </q-btn>
           </div>
         </q-slide-transition>

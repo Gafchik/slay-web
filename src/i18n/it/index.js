@@ -798,6 +798,236 @@ export default {
           subtitle: 'Conserva e organizza le credenziali di lavoro, dei progetti, dei server e quelle personali nel tuo archivio cifrato in Slay.',
         },
       },
+      servers: {
+        title: 'Server',
+        home: {
+          title: 'Connettiti ai server di sviluppo direttamente da Slay',
+          note: 'PASSWORD · ARCHIVIO CIFRATO',
+          description: 'Salva le connessioni SSH, apri un terminale, gestisci i file remoti, trasferisci dati e configura l’inoltro delle porte nello stesso ambiente di lavoro.',
+          list: [
+            {
+              icon: 'lock',
+              title: 'Connessioni SSH salvate',
+            },
+            {
+              icon: 'folder',
+              title: 'Terminale integrato',
+            },
+            {
+              icon: 'near_me',
+              title: 'Accesso ai file via SFTP',
+            },
+            {
+              icon: 'dns',
+              title: 'Inoltro automatico delle porte',
+            },
+          ],
+        },
+        workspace: {
+          title: 'Terminale, file e inoltro delle porte in un’unica connessione',
+          note: 'AMBIENTE DI LAVORO DEL SERVER',
+          description: 'Una connessione salvata riunisce tutti gli strumenti per lo sviluppo remoto nello stesso ambiente di lavoro.',
+          list: [
+            {
+              title: 'Terminale SSH',
+              description: 'Esegui comandi tramite la connessione SSH salvata.',
+            },
+            {
+              title: 'Gestore file SFTP',
+              description: 'Sfoglia e gestisci i file sul server remoto.',
+            },
+            {
+              title: 'Trasferimento di file',
+              description: 'Carica i file e segui ogni trasferimento nella coda.',
+            },
+            {
+              title: 'Inoltro delle porte',
+              description: 'Accedi ai servizi remoti tramite una porta su localhost.',
+            },
+          ],
+        },
+        steps: {
+          title: 'Dal salvataggio della connessione al lavoro sul server',
+          note: 'COME FUNZIONA',
+          list: [
+            {
+              title: 'Aggiungi un server',
+              description: 'Salva il nome del server, l’host, la porta e il nome utente per la prossima sessione.',
+            },
+            {
+              title: 'Scegli il metodo di autenticazione',
+              description: 'Usa una password salvata, crea una credenziale collegata o scegli una chiave privata locale.',
+            },
+            {
+              title: 'Connettiti e inizia a lavorare',
+              description: 'Apri la connessione per usare il terminale, sfogliare i file, trasferire dati e inoltrare le porte.',
+            },
+          ],
+        },
+        starts: {
+          title: 'Prepara l’accesso al server per la prossima sessione',
+          note: 'AGGIUNGI UN SERVER',
+          description: 'Salva la connessione una volta e riaprila ogni volta che ti serve un ambiente remoto.',
+          list: [
+            {
+              title: 'Assegna un nome alla connessione',
+              description: 'Dai al server un nome riconoscibile per trovare facilmente l’ambiente giusto.',
+            },
+            {
+              title: 'Inserisci l’indirizzo',
+              description: 'Inserisci l’host, la porta SSH e il nome utente sul server.',
+            },
+            {
+              title: 'Scegli il metodo di autenticazione',
+              description: 'Nel campo dell’autenticazione, seleziona «Password» o «Chiave privata».',
+            },
+          ],
+        },
+        server: {
+          title: 'Lavora sul server in un unico ambiente',
+          note: 'STRUMENTI PER LAVORARE SUI SERVER',
+          description: 'Controlla i progetti remoti, trasferisci file e accedi ai servizi da un unico ambiente di lavoro in Slay.',
+          list: [
+            {
+              title: 'Controlla un progetto remoto',
+              description: 'Sfoglia le cartelle remote, trova i file che ti servono e apri un terminale usando la stessa connessione salvata.',
+              note: 'ESPLORA',
+              space: 'SFTP e terminale',
+            },
+            {
+              title: 'Invia i file a destinazione',
+              description: 'Carica file locali, segui l’avanzamento del trasferimento o sposta dati direttamente tra due server connessi.',
+              note: 'TRASFERISCI',
+              space: 'Caricamenti e trasferimenti tra server',
+            },
+            {
+              title: 'Accedi a un servizio remoto',
+              description: 'Accedi a un servizio remoto tramite localhost. Le regole di inoltro salvate si attivano automaticamente quando ti connetti.',
+              note: 'ACCEDI',
+              space: 'Inoltro automatico delle porte',
+            },
+          ],
+        },
+        safety: {
+          title: 'Scegli come connetterti',
+          description: 'Usa una password salvata o una chiave locale, con una passphrase facoltativa. La chiave resta sul tuo computer e Slay ne salva solo il percorso.',
+          list: ['Password salvata', 'Chiave privata locale'],
+        },
+        terminal: {
+          title: 'Apri il terminale dalla connessione salvata',
+          description: 'Apri il terminale SSH dalla connessione salvata al server oppure passaci mentre sfogli i file remoti. Tieni i dettagli della connessione a portata di mano mentre usi la riga di comando.',
+          note: 'TERMINALE INTEGRATO',
+          notice: {
+            icon: 'terminal',
+            title: 'Dai file ai comandi',
+            description: 'Seleziona «Apri terminale» nella barra degli strumenti SFTP per continuare a lavorare sullo stesso server.',
+          },
+        },
+        sftp: {
+          title: 'Sfoglia e gestisci i file del server tramite SFTP',
+          description: 'Torna alla cartella precedente, aggiorna l’elenco e consulta il percorso corrente. Copia il percorso direttamente dal campo, apri il terminale, carica o cerca file e scegli quali colonne mostrare nella tabella.',
+          note: 'GESTORE FILE SFTP',
+        },
+        loads: {
+          title: 'Carica i file e segui l’avanzamento del trasferimento',
+          description: 'Seleziona i file locali e inviali alla cartella remota corrente. Nella coda dei trasferimenti puoi controllare l’avanzamento, la velocità e il tempo rimanente oppure annullare un trasferimento in corso.',
+          note: 'CARICAMENTO DEI FILE',
+          list: ['Seleziona i file locali', 'Segui la coda dei trasferimenti'],
+        },
+        transfers: {
+          title: 'Trasferisci dati direttamente tra server connessi',
+          description: 'Trascina un file o una cartella da una finestra del server all’altra. Entrambe le connessioni devono rimanere aperte fino alla fine del trasferimento. I file passano direttamente tra i server senza essere salvati sul tuo computer.',
+          note: 'TRASFERIMENTI TRA SERVER',
+          list: ['Server di origine · connesso', 'Server di destinazione · connesso'],
+        },
+        ports: {
+          title: 'Accedi ai servizi remoti tramite localhost',
+          description: 'Salva le regole di inoltro nelle impostazioni del server. Si attivano automaticamente quando viene stabilita la connessione.',
+          note: 'INOLTRO DELLE PORTE',
+          notice: {
+            title: 'Pronto all’uso quando ti connetti',
+            description: 'Associa la porta del servizio remoto a una porta su localhost. Quando ti riconnetti al server salvato, Slay attiva automaticamente le sue regole di inoltro.',
+          },
+          list: ['Servizio remoto', 'Server SSH', 'Porta su localhost'],
+        },
+        profiles: {
+          title: 'I server giusti per ogni profilo',
+          description: 'Ogni profilo di Slay ha i propri server salvati e le relative credenziali. Passa da un profilo all’altro per avere a portata di mano gli accessi che ti servono.',
+          note: 'PROFILI',
+          list: [
+            {
+              title: 'I server sono salvati nel profilo',
+              description: 'Raggruppa le connessioni per profilo per tenere insieme gli ambienti che usi nello stesso contesto.',
+            },
+            {
+              title: 'Le credenziali sono associate al profilo',
+              description: 'Quando aggiungi un server, scegli le credenziali della sezione «Password» associate al profilo attivo.',
+            },
+          ],
+        },
+        verification: {
+          title: 'Verifica i cambiamenti inattesi della chiave del server',
+          description: 'Se la chiave del server cambia, la connessione viene bloccata fino alla verifica e all’approvazione della nuova impronta digitale. Controlla l’identità del server prima di consentire di nuovo l’accesso.',
+          note: 'VERIFICA DELLA CHIAVE DEL SERVER',
+          list: [
+            {
+              title: 'Connessione bloccata',
+              description: 'Slay interrompe la connessione quando la chiave del server è diversa da quella salvata.',
+            },
+            {
+              title: 'Verifica l’impronta digitale',
+              description: 'Verifica la nuova impronta digitale con il proprietario del server o tramite una fonte attendibile.',
+            },
+            {
+              title: 'Approva la modifica e riconnettiti',
+              description: 'Approva la nuova chiave solo dopo aver verificato la modifica.',
+            },
+          ],
+          notice: {
+            title: 'VERIFICA NECESSARIA',
+            description: 'La connessione rimane bloccata finché non verifichi e approvi la nuova impronta digitale del server.',
+          },
+        },
+        faq: {
+          title: 'Domande frequenti',
+          note: 'DOMANDE COMUNI',
+          description: 'Come funziona l’accesso ai server in Slay.',
+          list: [
+            {
+              title: 'Quali dati servono per aggiungere un server?',
+              description: 'Inserisci il nome del server, l’host, la porta SSH e il nome utente. Poi scegli l’autenticazione con password o con chiave privata.',
+            },
+            {
+              title: 'Quali metodi di autenticazione sono supportati?',
+              description: 'Usa una password salvata, crea una nuova credenziale collegata nella sezione «Password» oppure scegli un file di chiave privata sul tuo computer. Se serve, indica la passphrase della chiave.',
+            },
+            {
+              title: 'Slay carica le chiavi SSH private?',
+              description: 'La chiave privata resta sul tuo computer. Slay salva solo il percorso del file locale.',
+            },
+            {
+              title: 'Posso usare una credenziale salvata nella sezione «Password»?',
+              description: 'Sì. Seleziona l’autenticazione con password e scegli una credenziale salvata nella sezione «Password». Puoi anche creare una nuova credenziale, salvarla in quella sezione e collegarla al server.',
+            },
+            {
+              title: 'Quando si attiva l’inoltro delle porte?',
+              description: 'Le regole di inoltro salvate si attivano automaticamente quando viene stabilita la connessione al server.',
+            },
+            {
+              title: 'Posso trasferire file tra server?',
+              description: 'Sì. Puoi trasferire dati tra due server connessi. Entrambe le connessioni devono rimanere aperte fino alla fine del trasferimento.',
+            },
+            {
+              title: 'Perché il cambiamento della chiave del server può bloccare la connessione?',
+              description: 'Una modifica inattesa della chiave può indicare che ti stai connettendo a un server diverso. Slay blocca la connessione finché non verifichi e approvi la nuova impronta digitale.',
+            },
+          ],
+        },
+        cta: {
+          title: 'Tieni a portata di mano l’accesso ai server',
+          subtitle: 'Connettiti ai server, sfoglia i file remoti, trasferisci dati e accedi ai servizi tramite l’inoltro delle porte in un unico ambiente di lavoro Slay.',
+        },
+      },
     }
   },
   components: {

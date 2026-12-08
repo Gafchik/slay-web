@@ -799,7 +799,237 @@ export default {
           title: 'Keep the credentials you need within reach',
           subtitle: 'Store and organize work, project, server, and personal credentials in your encrypted Slay vault.',
         },
-      }
+      },
+      servers: {
+        title: 'Servers',
+        home: {
+          title: 'Connect to development servers without leaving Slay',
+          note: "PASSWORDS · ENCRYPTED VAULT",
+          description: 'Save SSH connections, open a terminal, manage remote files, transfer data, and run port forwarding from the same developer workspace.',
+          list: [
+            {
+              icon: 'lock',
+              title: 'Saved SSH connections'
+            },
+            {
+              icon: 'folder',
+              title: 'Built-in terminal'
+            },
+            {
+              icon: 'near_me',
+              title: 'SFTP file access'
+            },
+            {
+              icon: 'dns',
+              title: 'Automatic port forwarding'
+            },
+          ]
+        },
+        workspace: {
+          title: 'Terminal, files, and forwarding in one connection',
+          note: "SERVER WORKSPACE",
+          description: 'One saved server connection brings every part of remote development into the same workspace.',
+          list: [
+            {
+              title: 'SSH terminal',
+              description: 'Run commands through the saved SSH connection.'
+            },
+            {
+              title: 'SFTP file manager',
+              description: 'Browse and manage the server’s remote files.'
+            },
+            {
+              title: 'File transfers',
+              description: 'Upload files and follow every transfer in the queue.'
+            },
+            {
+              title: 'Port forwarding',
+              description: 'Access remote services through a localhost port.'
+            },
+          ]
+        },
+        steps: {
+          title: 'From saved connection to active server',
+          note: "HOW IT WORKS",
+          list: [
+            {
+              title: 'Add a server',
+              description: 'Save the server name, host, port, and username for your next session.'
+            },
+            {
+              title: 'Choose authentication',
+              description: 'Use a saved password, create a linked credential, or choose a local private key.'
+            },
+            {
+              title: 'Connect and work',
+              description: 'Open the connection to use a terminal, browse files, transfer data, and forward ports.'
+            },
+          ],
+        },
+        starts: {
+          title: 'Keep server access ready for the next session',
+          note: "ADD SERVER",
+          description: 'Save the connection once, then return to it whenever the work needs a remote environment.',
+          list: [
+            {
+              title: 'Name the connection',
+              description: 'Use a recognizable server name so the right environment is easy to find.'
+            },
+            {
+              title: 'Save the address',
+              description: 'Enter the host, SSH port, and remote username.'
+            },
+            {
+              title: 'Choose authentication',
+              description: 'Select Password or Private key using the single authentication control.'
+            },
+          ],
+        },
+        server: {
+          title: 'Keep the whole server task in one workspace',
+          note: "BUILT FOR SERVER WORK",
+          description: 'From checking a remote project to moving files or reaching a service — keep the work in Slay, not spread across separate tools.',
+          list: [
+            {
+              title: 'Check a remote project',
+              description: 'Browse remote folders, find the files you need, and open a terminal on the same saved connection.',
+              note: 'INSPECT',
+              space: 'SFTP + terminal'
+            },
+            {
+              title: 'Send files where they belong',
+              description: 'Upload local files, watch transfer progress, or move data directly between two connected servers.',
+              note: 'DELIVER',
+              space: 'Uploads + server transfers'
+            },
+            {
+              title: 'Reach a remote service',
+              description: 'Bring a remote service to localhost. Saved forwarding rules start automatically when you connect.',
+              note: 'ACCESS',
+              space: 'Automatic port forwarding'
+            },
+          ],
+        },
+        safety: {
+          title: 'Connect your way.',
+          description: 'Use a saved password or a local key, with an optional passphrase. The key stays on your computer; Slay stores only its path.',
+          list: ['Saved password', 'Local private key'],
+        },
+        terminal: {
+          title: 'Open a terminal from the saved connection',
+          description: 'Open the SSH terminal from your saved server connection or switch to it while browsing remote files. Keep the connection details close to the command line.',
+          note: 'BUILT-IN TERMINAL',
+          notice: {
+            icon: 'terminal',
+            title: 'From files to commands',
+            description: 'Use Open terminal in the SFTP toolbar to continue working on the same server.',
+          },
+        },
+        sftp: {
+          title: 'Browse and manage server files through SFTP',
+          description: 'Go back, refresh the listing, and follow the current path. Copy the path from inside the field, open a terminal, upload files, search, and choose table columns.',
+          note: 'SFTP FILE MANAGER',
+        },
+        loads: {
+          title: 'Upload files without losing sight of your work',
+          description: 'Select local files and send them to the current remote destination. Follow progress, speed, and remaining time in the transfer queue — or cancel an active transfer.',
+          note: 'UPLOADS',
+          list: ['Select local files', 'Follow the transfer queue'],
+        },
+        transfers: {
+          title: 'Move data directly between connected servers',
+          description: 'Drag a file or folder between two open server windows. Both server connections must remain open during the transfer. Files go directly between the servers and are never saved to your computer.',
+          note: 'SERVER-TO-SERVER TRANSFERS',
+          list: ['Source server · connected', 'Destination server · connected'],
+        },
+        ports: {
+          title: 'Forward remote services through localhost',
+          description: 'Save the forwarding rules with the server. The rules start automatically when the server connection is established.',
+          note: 'PORT FORWARDING',
+          notice: {
+            title: 'Ready when you connect',
+            description: 'Map the remote service port to a localhost port. Reconnect to the saved server and Slay starts its forwarding rules automatically.',
+          },
+          list: ['Remote service', 'SSH server', 'localhost port'],
+        },
+        profiles: {
+          title: 'The right servers for every profile',
+          description: 'Each Slay profile has its own saved servers and related credentials. Switch profiles to keep access aligned with the work in front of you.',
+          note: 'PROFILES',
+          list: [
+            {
+              title: 'Saved servers belong to the profile',
+              description: 'Keep the connections for each context together instead of mixing unrelated environments.'
+            },
+            {
+              title: 'Related credentials stay in scope',
+              description: 'Choose Passwords entries associated with the active profile when you add a server.'
+            },
+          ]
+        },
+        verification: {
+          title: 'Review unexpected server identity changes',
+          description: 'A changed host key blocks the connection until the new fingerprint is reviewed and approved. Check the server identity before allowing access again.',
+          note: 'HOST VERIFICATION',
+          list: [
+            {
+              title: 'Connection blocked',
+              description: 'Slay stops a connection when the saved host key no longer matches.'
+            },
+            {
+              title: 'Review the fingerprint',
+              description: 'Verify the new fingerprint with the server owner or a trusted source.'
+            },
+            {
+              title: 'Approve and reconnect',
+              description: 'Approve the new identity only after you have confirmed the change.'
+            },
+          ],
+          notice: {
+            title: 'REVIEW',
+            description: 'Connection blocked until you review and approve the new server fingerprint.'
+          }
+        },
+        faq: {
+          title: 'Frequently asked questions',
+          note: 'COMMON QUESTIONS',
+          description: 'The details behind server access in Slay.',
+          list: [
+            {
+              title: 'What information is required to add a server?',
+              description: 'Enter a server name, host, SSH port, and username. Then choose Password or Private key authentication.'
+            },
+            {
+              title: 'Which authentication methods are supported?',
+              description: 'Use a saved password, create a new linked Passwords credential, or choose a private key file on your computer with an optional passphrase.'
+            },
+            {
+              title: 'Are private SSH keys uploaded?',
+              description: 'No. Your private key stays on your computer. Slay stores only its local file path and does not upload the key.'
+            },
+            {
+              title: 'Can I use a saved Passwords entry?',
+              description: 'Yes. Select Password authentication and choose a saved Passwords entry. You can also create a credential that is saved in Passwords and linked to the server.'
+            },
+            {
+              title: 'When does port forwarding start?',
+              description: 'Saved forwarding rules start automatically when the server connection is established.'
+            },
+            {
+              title: 'Can I transfer files between servers?',
+              description: 'Yes. You can move data between two connected servers. Both server connections must remain open during the transfer.'
+            },
+            {
+              title: 'Why can a host-key change block a connection?',
+              description: 'An unexpected host-key change can indicate a different server identity. Slay blocks the connection until you review and approve the new fingerprint.'
+            },
+          ],
+        },
+        cta: {
+          title: 'Keep server access close to the work',
+          subtitle: 'Connect, browse remote files, transfer data, and forward services from one Slay workspace.',
+        },
+      },
     },
   },
   components: {
