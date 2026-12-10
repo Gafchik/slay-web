@@ -32,7 +32,7 @@
                     dense
                     class="btn-link"
                     :label="t('pages.features.projectsManager.title')"
-                    :to="localeTo('projects-manager')"
+                    :to="localeTo('projects_manager')"
                   />
                 </q-item>
                 <q-item class="q-pa-none">

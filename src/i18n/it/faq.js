@@ -9,7 +9,7 @@ export default {
     ctaEyebrow: 'Still stuck?',
     ctaTitle: 'Still have questions?',
     ctaSubtitle: 'Ask our AI assistant or reach out and we\'ll help you get set up.',
-    askAi: 'Ask AI Assistant',
+    askAi: 'Ask AI AssistantComponent',
     categories: [
       {
         label: 'Project Manager',

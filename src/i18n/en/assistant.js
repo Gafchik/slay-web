@@ -1,8 +1,8 @@
 export default {
   assistant: {
-    title: 'AI Assistant',
+    title: 'AI AssistantComponent',
     subtitle: 'How can I help you with SLAY?',
-    btn: 'Ask AI Assistant',
+    btn: 'Ask AI AssistantComponent',
     typing: 'AI is thinking…',
     closeLabel: 'Close',
     status: 'AI-powered',
