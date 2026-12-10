@@ -98,6 +98,11 @@ const makeChildren = (prefix = '') => [
     name: `${prefix}servers`,
     component: () => import('pages/features/ServersPage.vue'),
   },
+  {
+    path: 'database',
+    name: `${prefix}database`,
+    component: () => import('pages/features/DatabasePage.vue'),
+  },
 ]
 
 const localizedRoutes = Object.values(LOCALES).map((locale) => {

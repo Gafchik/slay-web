@@ -71,6 +71,15 @@
                     :to="localeTo('servers')"
                   />
                 </q-item>
+                <q-item class="q-pa-none">
+                  <q-btn
+                    flat
+                    dense
+                    class="btn-link"
+                    :label="t('pages.features.database.title')"
+                    :to="localeTo('database')"
+                  />
+                </q-item>
               </q-list>
             </div>
             <div class="col">

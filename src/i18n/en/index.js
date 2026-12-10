@@ -1030,6 +1030,12 @@ export default {
           subtitle: 'Connect, browse remote files, transfer data, and forward services from one Slay workspace.',
         },
       },
+      database: {
+        title: 'Database',
+        home: {
+
+        },
+      },
     },
   },
   components: {

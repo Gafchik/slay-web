@@ -31,12 +31,14 @@
   const isConsoleAliasRoute = computed(() => route.name === localeRouteName('console_alias'))
   const isPasswordsRoute = computed(() => route.name === localeRouteName('passwords'))
   const isServersRoute = computed(() => route.name === localeRouteName('servers'))
+  const isDatabaseRoute = computed(() => route.name === localeRouteName('database'))
   const isFeaturesRoute = computed(() =>
     isProjectsManagerRoute.value ||
     isLauncherWorkspaceRoute.value ||
     isConsoleAliasRoute.value ||
     isPasswordsRoute.value ||
-    isServersRoute.value
+    isServersRoute.value ||
+    isDatabaseRoute.value
   )
   const isPricingRoute = computed(() => route.name === localeRouteName('pricing'))
   const isFaqRoute = computed(() => route.name === localeRouteName('faq'))
@@ -180,6 +182,23 @@
                     >
                       <span>
                         {{ t('pages.features.servers.title') }}
+                      </span>
+                    </q-btn>
+                  </q-item-section>
+                </q-item>
+                <q-item
+                  clickable
+                  v-close-popup
+                >
+                  <q-item-section>
+                    <q-btn
+                      unelevated
+                      class="btn-link features-menu__link"
+                      :class="{ 'features-menu__link--active': isServersRoute }"
+                      :to="localeTo('database')"
+                    >
+                      <span>
+                        {{ t('pages.features.database.title') }}
                       </span>
                     </q-btn>
                   </q-item-section>
@@ -346,6 +365,17 @@
               @click="closeMobileMenu"
             >
               {{ t('pages.features.servers.title') }}
+            </q-btn>
+            <q-btn
+              flat
+              rounded
+              no-caps
+              align="left"
+              class="mobile-menu__link mobile-menu__sublink full-width"
+              :to="localeTo('database')"
+              @click="closeMobileMenu"
+            >
+              {{ t('pages.features.database.title') }}
             </q-btn>
           </div>
         </q-slide-transition>
