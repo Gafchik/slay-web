@@ -47,7 +47,9 @@
           <div class="container-fluid">
             <div class="section__head q-mb-xl">
               <div class="section__title text-center">
-                <h2 class="gradient-text ">{{ t('account.login.title') }}</h2>
+                <h2 class="gradient-text">
+                  {{ t('account.login.title') }}
+                </h2>
               </div>
             </div>
 

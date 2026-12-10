@@ -194,7 +194,7 @@
                     <q-btn
                       unelevated
                       class="btn-link features-menu__link"
-                      :class="{ 'features-menu__link--active': isServersRoute }"
+                      :class="{ 'features-menu__link--active': isDatabaseRoute }"
                       :to="localeTo('database')"
                     >
                       <span>
