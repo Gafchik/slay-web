@@ -74,7 +74,7 @@
       ogType: { property: 'og:type', content: 'website' },
       ogSiteName: { property: 'og:site_name', content: siteName },
       ogUrl: { property: 'og:url', content: url },
-      ogImage: { property: 'og:image', content: new URL('/og/Slay.jpg', url).href },
+      ogImage: { property: 'og:image', content: new URL('/og/Slay.png', url).href },
       ogImageAlt: {
         property: 'og:image:alt',
         content: 'Slay desktop app showing the Projects Manager and a list of projects',
