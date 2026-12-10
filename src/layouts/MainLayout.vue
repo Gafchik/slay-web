@@ -12,6 +12,7 @@
   const router = useRouter()
   const { t } = useI18n({ useScope: 'global' })
   const siteOrigin = import.meta.env.VITE_SITE_ORIGIN
+  const siteName = 'Slay'
   const accountRoutes = ['login', 'registration', 'reset_password']
 
   function getSeoLinks() {
@@ -50,23 +51,55 @@
 
   useMeta(() => {
     const { seoKey } = route.meta
-    if (!seoKey) return { title: 'Slay' }
+    if (!seoKey) return { title: siteName }
 
-    const title = t(`seo.${seoKey}.title`) || 'Slay'
-    const description = t(`seo.${seoKey}.description`)
+    const titleKey = `seo.${seoKey}.title`
+    const descriptionKey = `seo.${seoKey}.description`
+    const translatedTitle = t(titleKey).trim()
+    const translatedDescription = t(descriptionKey).trim()
+    const title = translatedTitle === titleKey ? siteName : translatedTitle || siteName
+    const description = translatedDescription === descriptionKey ? '' : translatedDescription
 
     const link = getSeoLinks()
-    if (!description) return { title, link }
-
-    return {
-      title,
-      link,
-      meta: {
-        description: { name: 'description', content: description },
-        ogTitle: { property: 'og:title', content: title },
-        ogDescription: { property: 'og:description', content: description },
-      },
+    const meta = {}
+    if (description) {
+      meta.description = { name: 'description', content: description }
     }
+
+    const url = link.canonical?.href
+    if (!url) return { title, link, meta }
+
+    Object.assign(meta, {
+      ogTitle: { property: 'og:title', content: title },
+      ogType: { property: 'og:type', content: 'website' },
+      ogSiteName: { property: 'og:site_name', content: siteName },
+      ogUrl: { property: 'og:url', content: url },
+      ogImage: { property: 'og:image', content: new URL('/og/Slay.png', url).href },
+      ogImageAlt: {
+        property: 'og:image:alt',
+        content: 'Slay desktop app showing the Projects Manager and a list of projects',
+      },
+      twitterCard: { name: 'twitter:card', content: 'summary_large_image' },
+    })
+
+    if (description) {
+      meta.ogDescription = { property: 'og:description', content: description }
+    }
+
+    const script = {}
+    if (route.path === '/') {
+      script.website = {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: siteName,
+          url,
+        }),
+      }
+    }
+
+    return { title, link, meta, script }
   })
 </script>
 

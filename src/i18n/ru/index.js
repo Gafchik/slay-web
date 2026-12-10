@@ -1,9 +1,11 @@
 import faq from './faq.js'
 import assistant from './assistant.js'
+import seo from './seo.js'
 
 export default {
   ...faq,
   ...assistant,
+  ...seo,
   routes: {
     faq: 'FAQ',
     pricing: 'Тарифные планы',
