@@ -85,8 +85,8 @@ export default {
         'Save SSH connections, open a built-in terminal, browse and transfer files over SFTP, and forward ports from the same Slay workspace.',
     },
     database: {
-      title: "Database Tools Coming Soon {'|'} Slay",
-      description: 'A dedicated database section is coming to Slay, the desktop workspace for developers.',
+      title: "Database Client and SQL Console {'|'} Slay",
+      description: 'Connect to databases directly or through an SSH tunnel, run SQL queries, edit table data, and compare schemas in Slay.',
     }
   }
 }

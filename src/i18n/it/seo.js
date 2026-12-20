@@ -86,8 +86,8 @@ export default {
         'Salva le connessioni SSH, usa il terminale integrato, gestisci e trasferisci file via SFTP e inoltra le porte direttamente da Slay.',
     },
     database: {
-      title: "Strumenti per database in arrivo {'|'} Slay",
-      description: 'Una sezione dedicata ai database è in arrivo in Slay, l’ambiente di lavoro desktop per sviluppatori.',
+      title: "Client per database e console SQL {'|'} Slay",
+      description: 'Connettiti ai database direttamente o tramite un tunnel SSH, esegui query SQL, modifica i dati delle tabelle e confronta gli schemi in Slay.',
     },
   },
 }

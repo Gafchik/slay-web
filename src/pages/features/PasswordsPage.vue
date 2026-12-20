@@ -780,7 +780,7 @@
             &:before {
               content: '\e941';
               position: absolute;
-              font-family: 'Material Icons';
+              font-family: 'Material Symbols Rounded';
               top: calc(100% + 10px);
               left: 0;
               right: 0;
@@ -960,7 +960,7 @@
 
               &:before {
                 content: '\e941';
-                font-family: 'Material Icons';
+                font-family: 'Material Symbols Rounded';
                 font-size: 20px;
                 line-height: 20px;
                 color: #0AFDFF;
@@ -1187,7 +1187,7 @@
 
             &:after {
               content: '\e941';
-              font-family: 'Material Icons';
+              font-family: 'Material Symbols Rounded';
               font-size: 20px;
               line-height: 20px;
               color: #0AFDFF;
@@ -1587,7 +1587,7 @@
                 top: calc(100% + 8px);
                 display: none;
                 content: '\f1e3';
-                font-family: 'Material Icons';
+                font-family: 'Material Symbols Rounded';
                 font-size: 14px;
                 line-height: 14px;
                 font-weight: 400;

@@ -42,6 +42,7 @@
   })
 
   const transfersExamples = [imageTransfer1, imageTransfer2]
+
   const transfersList = computed(() => {
     const captions = tm('pages.features.servers.transfers.list')
 

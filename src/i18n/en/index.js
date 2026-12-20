@@ -34,6 +34,7 @@ export default {
     renew: 'Renew {data}',
     confirm: 'Confirm',
     continue: 'Continue',
+    explore: 'Explore {data}'
   },
   inputData: {
     firstName: 'Name',
@@ -1038,7 +1039,375 @@ export default {
       database: {
         title: 'Database',
         home: {
-
+          title: 'Your databases. Your entire workflow. One app.',
+          description: 'Connect to databases, run queries, explore data, and review changes — right inside your Slay workspace.',
+          note: 'DATABASES',
+        },
+        workflow: {
+          title: 'Your database client already knows your servers and passwords',
+          description: 'No need to set up SSH connections and credentials again. Reuse everything you already have in Slay.',
+          note: 'ONE APP',
+          list: [
+            {
+              title: 'Reuse your saved passwords',
+              description: 'Connect using credentials from your encrypted Password Manager.',
+              note: 'PASSWORDS',
+              link: 'passwords',
+            },
+            {
+              title: 'Connect through your servers',
+              description: 'Use saved SSH connections, keys, and passphrases to access your databases.',
+              note: 'SERVERS',
+              link: 'servers',
+            },
+            {
+              title: 'Keep workspaces separate',
+              description: 'Organize your database connections, passwords, and servers by profile.',
+              note: 'PROFILES',
+            },
+          ],
+        },
+        steps: {
+          title: 'From connection to your first query',
+          note: "HOW IT WORKS",
+          list: [
+            {
+              title: 'Add a database',
+              description: 'Choose your database type and enter the connection details.'
+            },
+            {
+              title: 'Connect securely',
+              description: 'Use saved credentials and an SSH tunnel when needed.'
+            },
+            {
+              title: 'Start working with your data',
+              description: 'Run queries, explore tables, and manage your database structure.'
+            },
+          ],
+        },
+        starts: {
+          title: 'Save your connection once. Open it in one click.',
+          note: "ADD CONNECTION",
+          description: 'Keep your database connections organized and ready to use whenever you need them.',
+          list: [
+            {
+              title: 'Choose your database driver',
+              description: 'Select the database system you use.',
+              icon: 'database',
+            },
+            {
+              title: 'Paste a connection URL',
+              description: 'Use a supported connection URL to simplify setup.',
+              icon: 'link',
+            },
+            {
+              title: 'Link a saved password',
+              description: 'Reuse credentials from your Slay Password Manager.',
+              icon: 'key',
+            },
+          ],
+        },
+        supports: {
+          title: 'Your databases. One powerful client.',
+          note: "SUPPORTED DATABASES",
+          description: 'Connect to the databases you already use without switching tools.',
+          notice: 'The versions listed above have been tested with Slay. Slay supports MongoDB SRV connections and replica sets, as well as Redis Cluster.',
+          list: [
+            {
+              title: 'Relational databases',
+              subList: [
+                {
+                  title: 'PostgreSQL',
+                  version: '12–18',
+                },
+                {
+                  title: 'MySQL',
+                  version: '5.7 and 8.0',
+                },
+                {
+                  title: 'MariaDB',
+                  version: '10.6 and 11.4',
+                },
+                {
+                  title: 'SQL Server',
+                  version: '2017–2025',
+                },
+                {
+                  title: 'SQLite',
+                  version: 'Local database files',
+                },
+              ],
+            },
+            {
+              title: 'Documents & search',
+              subList: [
+                {
+                  title: 'MongoDB',
+                  version: '6 and 7',
+                },
+                {
+                  title: 'Elasticsearch',
+                  version: '8',
+                },
+                {
+                  title: 'OpenSearch',
+                  version: '2',
+                },
+              ],
+            },
+            {
+              title: 'Key-value stores',
+              subList: [
+                {
+                  title: 'Redis',
+                  version: '7',
+                },
+                {
+                  title: 'Valkey',
+                  version: '8',
+                },
+              ],
+            },
+          ],
+        },
+        safety: {
+          title: 'Connect to databases through your SSH servers',
+          description: [
+            'Use a saved SSH connection to reach databases you can’t access directly from your computer. Enable SSL/TLS where supported.',
+            'Slay opens the tunnel when you connect and closes it when you disconnect. With SSL/TLS, you can verify the certificate and hostname.',
+          ],
+          list: [
+            {
+              icon: 'computer',
+              title: 'Slay',
+            },
+            {
+              icon: 'dns',
+              title: 'SSH server',
+            },
+            {
+              icon: 'database',
+              title: 'Database',
+            },
+          ],
+        },
+        sql: {
+          title: 'Write, check, and run queries',
+          description: 'Slay highlights syntax for your SQL dialect, suggests completions based on your current schema, and flags errors before you run a query. Press ⌘+Enter to run the statement under the cursor.',
+          note: 'SQL CONSOLE',
+          notice: {
+            title: 'Plan before you run',
+            description: 'Use EXPLAIN to see the query plan or EXPLAIN ANALYZE to measure execution time. Slay warns you if the query would change data.',
+            icon: 'account_tree',
+          },
+          flow: {
+            title: 'Built for keyboard-first workflows',
+            description: 'Spend less time clicking and more time working with your data.',
+            list: [
+              {
+                title: 'Run query',
+                icons: ['keyboard_command_key'],
+                texts: ['Enter']
+              },
+              {
+                title: 'Format SQL',
+                icons: ['keyboard_command_key', 'keyboard_option_key'],
+                texts: ['L'],
+              },
+              {
+                title: 'Comment code',
+                icons: ['keyboard_command_key'],
+                texts: ['/'],
+              },
+            ]
+          }
+        },
+        grid: {
+          title: 'Browse and edit table data in a grid',
+          description: 'View 100 to 5,000 rows per page. Copy cells as SQL INSERT statements or in CSV, TSV, JSON, or Markdown format. Export the full result as CSV or JSON.',
+          note: 'DATA GRID',
+          list: [
+            {
+              title: 'Inline editing',
+              icon: 'edit',
+            },
+            {
+              title: 'Sorting and filtering',
+              icon: 'filter_list',
+            },
+            {
+              title: 'Search',
+              icon: 'search',
+            },
+            {
+              title: 'Export data',
+              icon: 'download',
+            },
+          ]
+        },
+        sqlPreview: {
+          title: 'See the SQL before anything changes',
+          note: "SQL PREVIEW",
+          description: [
+            'Review the SQL that Slay generates before you confirm changes to your database structure or table data.',
+            'In PostgreSQL, SQL Server, and SQLite, Slay runs these changes in a single transaction. If one statement fails, the entire transaction rolls back.'
+          ],
+        },
+        diagram: {
+          title: 'See how your database fits together',
+          note: 'RELATIONSHIP DIAGRAM',
+          description: [
+            'Explore your database structure and the relationships between tables in a diagram.',
+            'View tables, columns, and foreign keys, and choose whether to show indexes. Zoom, pan, or open a table directly from the diagram.'
+          ],
+        },
+        sqlBeyond: {
+          title: 'More than just a SQL client',
+          description: 'Work with documents, key-value stores, search engines, and local database files using tools designed for each database type.',
+          note: 'BEYOND SQL',
+          list: [
+            {
+              title: 'MongoDB',
+              description: 'Explore documents as tables or JSON, use the mongosh-style console, and manage indexes and users.',
+            },
+            {
+              title: 'Redis and Valkey',
+              description: 'Browse keys by prefix, edit values, set TTL, and work with Pub/Sub.',
+            },
+            {
+              title: 'Elasticsearch and OpenSearch',
+              description: 'Check index health and size, inspect JSON documents, and use the REST console.',
+            },
+            {
+              title: 'SQLite',
+              description: 'Open a local database file directly from your project, without a separate database server or password.',
+            },
+          ]
+        },
+        import: {
+          title: 'Move and compare your data with confidence',
+          description: [
+            'Compare schemas and generate a SQL migration script. Open it in the console to review it before you run it.',
+            'You can only compare schemas within the same connection. Scheduled backups are not available.',
+          ],
+          note: 'IMPORT, EXPORT & COMPARE',
+          list: [
+            {
+              title: 'Export to a SQL script',
+              description: 'Export the structure, the data, or both. Include DROP before CREATE only if you want to remove and recreate existing objects during import.',
+              icon: 'download',
+            },
+            {
+              title: 'Create database dumps',
+              description: 'Use pg_dump or mysqldump for a full dump. These tools also work through an SSH tunnel.',
+              icon: 'database',
+            },
+            {
+              title: 'Import SQL and CSV',
+              description: 'Run a SQL script in a single transaction or load CSV data into an existing table.',
+              icon: 'upload',
+            },
+            {
+              title: 'Compare schemas',
+              description: 'Compare tables, columns, keys, and indexes to see which objects would be added or changed and which are extra.',
+              icon: 'compare_arrows',
+            },
+          ]
+        },
+        security: {
+          title: 'Your data. Always under your control.',
+          description: 'Protect your databases from accidental changes and keep your queries and data private.',
+          note: 'SECURITY & PRIVACY',
+          readMode: {
+            title: 'Keep production safe from accidental changes',
+            description: [
+              'Enable read-only mode to explore your databases without accidentally modifying data.',
+              'Select Read-only on the Options tab. Queries run in read-only transactions, and the grid blocks edits.',
+            ],
+            note: 'READ-ONLY MODE',
+            notice: {
+              title: 'Manual transactions',
+              description: 'In “Tx: manual” mode, changes are saved only when you select Commit. Select Rollback to discard pending changes.',
+            },
+            list: [
+              'Your query',
+              'Read-only transaction',
+              'Production database'
+            ],
+          },
+          privacy: {
+            title: 'Your queries never pass through Slay servers',
+            note: 'PRIVACY',
+            list: [
+              {
+                title: 'Direct connections',
+                description: 'Connect directly to your database or through your SSH tunnel.',
+                icon: 'link',
+              },
+              {
+                title: 'Encrypted settings',
+                description: 'Only connection settings are synced. Slay encrypts the host, port, username, and password reference with your vault key.',
+                icon: 'key',
+              },
+              {
+                title: 'Local consoles and query history',
+                description: 'Console files and query history stay on this computer.',
+                icon: 'computer',
+              },
+            ],
+            notice: {
+              description: 'Slay servers never receive or store your query text, table data, or query results.',
+              list: [
+                {
+                  title: 'Your device',
+                  icon: 'computer',
+                },
+                {
+                  title: 'Your database',
+                  icon: 'database',
+                },
+              ]
+            }
+          }
+        },
+        faq: {
+          title: 'Frequently asked questions',
+          note: 'COMMON QUESTIONS',
+          description: 'What you need to know about working with databases in Slay.',
+          list: [
+            {
+              title: 'Which databases does Slay support?',
+              description: 'Slay supports PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, MongoDB, Redis, Valkey, Elasticsearch, and OpenSearch. Oracle, ClickHouse, and other databases are not yet supported.',
+            },
+            {
+              title: 'Are my queries or data sent to Slay servers?',
+              description: 'No. Slay connects to the database directly from your computer or through your SSH tunnel. Only encrypted connection settings are synced.',
+            },
+            {
+              title: 'Where is the database password stored?',
+              description: 'In the Password Manager. The connection keeps only a reference, so changing the password in one place updates every connection that uses it.',
+            },
+            {
+              title: 'Can I connect to a database that is only reachable from a server?',
+              description: 'Yes. Enable the SSH tunnel and choose a saved server. Enter the address the server uses to reach the database, usually 127.0.0.1.',
+            },
+            {
+              title: 'How do I protect a production database?',
+              description: 'Enable Read-only in the connection options, or choose “Tx: manual” mode to save changes only when you select Commit.',
+            },
+            {
+              title: 'Can I export data or a whole database?',
+              description: 'Yes. Copy cells as SQL, CSV, TSV, JSON, or Markdown, export results to CSV or JSON, or save a schema as a SQL script. Use pg_dump or mysqldump for a full dump.',
+            },
+            {
+              title: 'What is not available yet?',
+              description: 'Exporting to .xlsx, saving a diagram as an image, comparing schemas across connections, and scheduling backups.',
+            },
+          ],
+        },
+        cta: {
+          title: 'Bring your entire database workflow into Slay',
+          subtitle: 'Connect with saved credentials, run queries, and explore data in one application.',
         },
       },
     },
