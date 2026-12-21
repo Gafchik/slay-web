@@ -1495,14 +1495,14 @@ export default {
       },
       sixMonths: {
         title: '6 місяців',
-        discountPrice: 'Еквівалентно $6.99 на місяць',
+        discountPrice: 'Еквівалентно $8.99 на місяць',
         badge: 'Економія 12%',
         period: '6 місяців',
         list: ['Оплата кожні 6 місяців']
       },
       yearly: {
         title: 'Щороку',
-        discountPrice: 'Еквівалентно $5.99 на місяць',
+        discountPrice: 'Еквівалентно $7.99 на місяць',
         badge: 'Економія 25%',
         period: 'рік',
         list: ['Оплата щороку']

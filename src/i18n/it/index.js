@@ -1500,14 +1500,14 @@ export default {
       },
       sixMonths: {
         title: '6 mesi',
-        discountPrice: 'Equivalente a $6.99/mese',
+        discountPrice: 'Equivalente a $8.99/mese',
         badge: 'Risparmia il 12%',
         period: '6 mesi',
         list: ['Fatturazione ogni 6 mesi']
       },
       yearly: {
         title: 'Annuale',
-        discountPrice: 'Equivalente a $5.99/mese',
+        discountPrice: 'Equivalente a $7.99/mese',
         badge: 'Risparmia il 25%',
         period: 'anno',
         list: ['Fatturazione annuale']

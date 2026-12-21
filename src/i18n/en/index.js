@@ -1502,14 +1502,14 @@ export default {
       },
       sixMonths: {
         title: "6 Months",
-        discountPrice: "Equivalent to $6.99/month",
+        discountPrice: "Equivalent to $8.99/month",
         badge: "Save 12%",
         period: '6 months',
         list: ["Billed every 6 months"]
       },
       yearly: {
         title: "Yearly",
-        discountPrice: "Equivalent to $5.99/month",
+        discountPrice: "Equivalent to $7.99/month",
         badge: "Save 25%",
         period: 'year',
         list: ["Billed annually"]
