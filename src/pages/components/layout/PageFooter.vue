@@ -232,6 +232,11 @@
           text-align: left;
           margin-bottom: 18px;
 
+          @media (max-width: 29.99em) {
+            flex: 100%;
+            padding-right: 0;
+          }
+
           @media (min-width: 64em) {
             flex: 25%;
           }

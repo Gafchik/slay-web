@@ -1,11 +1,36 @@
 import faq from './faq.js'
 import assistant from './assistant.js'
 import seo from './seo.js'
+import legal from './legal.js'
 
 export default {
   ...faq,
   ...assistant,
   ...seo,
+  ui: {
+    google: 'Continue with Google',
+    email: 'Or continue with email',
+    navigation: 'Primary navigation',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+    mobileNav: 'Mobile navigation',
+    language: 'Language',
+    ai: 'AI',
+    tryNow: 'Try it now',
+    openApp: 'Open Slay app',
+    copyTransaction: 'Copy transaction ID',
+    cancelPlan: 'Cancel plan',
+    notFound: 'Page not found',
+    home: 'Go home',
+    sessionExpired: 'Session expired. Please log in again.',
+    unknownError: 'Unknown error',
+    connectionError: 'No connection to the server',
+    loginError: 'Sign-in failed',
+    registerError: 'Registration failed',
+    openError: 'Cannot open Slay app',
+    imageAlt: 'Slay desktop app showing the Projects Manager and a list of projects',
+  },
+  legal,
   routes: {
     faq: 'FAQ',
     pricing: 'Pricing',
@@ -26,7 +51,7 @@ export default {
     profile: 'Profile',
     edit: 'Edit',
     save: 'Save',
-    cancel: 'Cancel {data}',
+    cancel: 'Cancel',
     send: 'Send',
     delete: 'Delete',
     start: 'Start Free Trial',

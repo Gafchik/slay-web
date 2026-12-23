@@ -2,11 +2,12 @@ import { defineBoot } from '#q-app/wrappers'
 import { createI18n } from 'vue-i18n'
 
 import messages from 'src/i18n'
+import { DEFAULT_LOCALE } from 'src/i18n/locales'
 
 const i18n = createI18n({
   legacy: false,
-  locale: 'en-US',
-  fallbackLocale: 'en-US',
+  locale: DEFAULT_LOCALE,
+  fallbackLocale: DEFAULT_LOCALE,
   globalInjection: true,
   messages,
 })

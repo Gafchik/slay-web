@@ -1440,6 +1440,13 @@ import { computed } from 'vue'
           line-height: 150%;
           letter-spacing: 0.8px;
 
+          @media (max-width: 37.49em) {
+            padding: 8px 2px;
+            font-size: 0.8125rem;
+            letter-spacing: normal;
+            overflow-wrap: anywhere;
+          }
+
           @media (min-width: 64em) {
             font-size: 1.125rem;
             white-space: nowrap;

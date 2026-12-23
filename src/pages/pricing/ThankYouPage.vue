@@ -351,7 +351,7 @@
                 @click="copyTransactionId"
               >
                 <q-tooltip>
-                  Copy transaction ID
+                  {{ t('ui.copyTransaction') }}
                 </q-tooltip>
               </q-btn>
             </p>

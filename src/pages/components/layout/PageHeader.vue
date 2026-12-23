@@ -82,7 +82,7 @@
           <span>SLAY SYNERGY</span>
         </router-link>
       </q-toolbar-title>
-      <nav v-if="isDesktop" class="desktop-nav flex" aria-label="Primary navigation">
+      <nav v-if="isDesktop" class="desktop-nav flex" :aria-label="t('ui.navigation')">
         <div class="desktop-nav__item q-mx-xs">
           <q-btn
             unelevated
@@ -249,7 +249,7 @@
         dense
         color="primary"
         icon="menu"
-        aria-label="Open navigation menu"
+        :aria-label="t('ui.openMenu')"
         class="mobile-menu-trigger"
         @click="isMobileMenuOpen = true"
       />
@@ -282,13 +282,13 @@
           dense
           color="primary"
           icon="close"
-          aria-label="Close navigation menu"
+          :aria-label="t('ui.closeMenu')"
           class="mobile-menu__close"
           @click="closeMobileMenu"
         />
       </div>
 
-      <nav class="mobile-menu__nav column" aria-label="Mobile navigation">
+      <nav class="mobile-menu__nav column" :aria-label="t('ui.mobileNav')">
         <q-btn
           flat
           rounded

@@ -929,37 +929,27 @@
         &__foot {
           .q-list {
             flex-direction: column;
-            margin: 0 -16px;
 
             @media (min-width: 64em) {
               flex-direction: row;
-              margin: 0 -60px;
-            }
-
-            @media (min-width: 77.5em) {
-              margin: 0 -80px;
-            }
-
-            @media (min-width: 158.5em) {
-              margin: 0 -100px;
+              justify-content: center;
+              column-gap: clamp(32px, 6vw, 200px);
             }
           }
 
           .q-item {
             min-height: auto;
-            padding: 0 16px;
+            padding: 0;
             color: #0AFDFF;
             font-size: 0.75rem;
             font-weight: 600;
             line-height: 140%;
 
             @media (min-width: 64em) {
-              padding: 0 60px;
               font-size: 0.875rem;
             }
 
             @media (min-width: 77.5em) {
-              padding: 0 80px;
               font-size: 1.125rem;
             }
 
@@ -968,7 +958,6 @@
             }
 
             @media (min-width: 158.5em) {
-              padding: 0 100px;
               font-size: 1.625rem;
             }
           }
@@ -1035,9 +1024,11 @@
       }
 
       .column {
+        max-width: 100%;
+
         @media (min-width: 64em) {
           align-items: flex-start;
-          width: min-content;
+          width: fit-content;
         }
       }
 
@@ -1053,7 +1044,7 @@
         line-height: 115%;
         transition: 0.25s;
         cursor: pointer;
-        white-space: nowrap;
+        white-space: normal;
 
         @media (min-width: 77.5em) {
           font-size: 1.25rem;

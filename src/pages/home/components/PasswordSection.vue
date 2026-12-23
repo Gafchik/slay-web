@@ -114,6 +114,10 @@
   .q-list {
     margin: 0 -12px;
 
+    @media (min-width: 77.5em) {
+      flex-wrap: nowrap;
+    }
+
     .q-item {
       padding: 0 12px;
       margin-bottom: 16px;

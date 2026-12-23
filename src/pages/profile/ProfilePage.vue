@@ -1,7 +1,6 @@
 <script setup>
   import { ref, computed } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { format } from 'date-fns'
   import { useI18n } from 'vue-i18n'
 
   import { getIntlLocaleByI18n } from 'src/i18n/locales'
@@ -67,8 +66,11 @@
     }
   })
 
-  const created_at = computed(() => format(new Date(user.value.created_at), 'yyyy-MM-dd HH:mm'))
-  const updated_at = computed(() => format(new Date(user.value.updated_at), 'yyyy-MM-dd HH:mm'))
+  const dateTime = computed(() => new Intl.DateTimeFormat(intlLocale.value, {
+    dateStyle: 'medium', timeStyle: 'short',
+  }))
+  const created_at = computed(() => dateTime.value.format(new Date(user.value.created_at)))
+  const updated_at = computed(() => dateTime.value.format(new Date(user.value.updated_at)))
 
   const subscriptionInfo = computed(() => {
     const activeSubscription = subscriptions.value?.find(item => item.status === 'active')
@@ -486,7 +488,7 @@
                             size="md"
                             @click="confirmCancelSubscription(subscriptionInfo?.paddleId)"
                           >
-                            <span>{{t('buttons.cancel', {data: 'Plan'})}}</span>
+                            <span>{{ t('ui.cancelPlan') }}</span>
                           </q-btn>
                         </div>
                         <div class="text-no-wrap" v-if="transactions.length > 0">
@@ -637,7 +639,7 @@
                 color="white"
                 icon="open_in_new"
                 size="md"
-                label="Open Slay app"
+                :label="t('ui.openApp')"
                 @click="openDesktopApp"
               />
 

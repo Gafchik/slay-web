@@ -2,6 +2,8 @@ import { defineBoot } from '#q-app/wrappers'
 import axios from 'axios'
 import { Notify } from 'quasar'
 import Cookies from 'js-cookie'
+import { i18n } from 'boot/i18n'
+import { getRouteNameByPath } from 'src/i18n/locales'
 
 // Be careful when using SSR for cross-request state pollution
 // due to creating a Singleton instance here;
@@ -9,25 +11,6 @@ import Cookies from 'js-cookie'
 // good idea to move this instance creation inside of the
 // "export default () => {}" function below (which runs individually
 // for each client)
-
-const getCurrentLocale = () => {
-  const savedLocale = localStorage.getItem('app-locale')
-  if (savedLocale) return savedLocale
-
-  // 2. Или из URL (если нужно)
-  if (typeof window !== 'undefined') {
-    const path = window.location.pathname
-    const firstSegment = path.split('/').filter(Boolean)[0]
-    const localeMap = {
-      'ua': 'ua',
-      'ru': 'ru',
-      'it': 'it'
-    }
-    if (localeMap[firstSegment]) return localeMap[firstSegment]
-  }
-
-  return 'en'
-}
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api',
@@ -37,7 +20,7 @@ api.defaults.headers.common['Content-Type'] = 'application/json'
 api.defaults.headers.common['Accept'] = 'application/json'
 
 api.interceptors.request.use((config) => {
-  config.headers['X-Locale'] = getCurrentLocale()
+  config.headers['X-Locale'] = i18n.global.locale.value
   return config
 })
 
@@ -78,15 +61,15 @@ export default defineBoot(({ app, router }) => {
         const { status, data } = error.response
 
         if (status === 401) {
-          notifyError('Session expired. Please log in again.')
+          notifyError(i18n.global.t('ui.sessionExpired'))
           Cookies.remove('access_token')
           delete api.defaults.headers.common['Authorization']
-          router.push({ name: 'login' })
+          router.push({ name: getRouteNameByPath(router.currentRoute.value.path, 'login') })
         } else {
-          notifyError(data?.message || 'Unknown error')
+          notifyError(data?.message || i18n.global.t('ui.unknownError'))
         }
       } else {
-        notifyError('No connection to the server')
+        notifyError(i18n.global.t('ui.connectionError'))
       }
       return Promise.reject(error)
     }

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { api } from 'src/boot/axios'
+import { i18n } from 'boot/i18n'
 import { useAppStore } from 'stores/app-store'
 
 export const useWebLoginStore = defineStore('useWebLoginStore', () => {
@@ -16,7 +17,7 @@ export const useWebLoginStore = defineStore('useWebLoginStore', () => {
         window.location.href = data.deep_link
       }
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Cannot open Slay app'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.openError')
       notifyError(errorMessage)
     } finally {
       hideLoading()

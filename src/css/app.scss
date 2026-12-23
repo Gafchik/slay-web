@@ -230,6 +230,16 @@ p {
   }
 }
 
+@media (max-width: 47.99em) {
+  .q-page .note:before {
+    display: none;
+  }
+
+  .q-page :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+  }
+}
+
 .q-page-container {
   position: relative;
   padding-top: 0 !important;

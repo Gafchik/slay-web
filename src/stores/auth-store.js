@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { api } from 'src/boot/axios'
+import { i18n } from 'boot/i18n'
 import { useAppStore } from 'src/stores/app-store'
 import Cookies from 'js-cookie'
 
@@ -47,7 +48,7 @@ export const useAuthStore = defineStore('useAuthStore', () => {
         return { success: true, data }
       }
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Ошибка регистрации'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.registerError')
       notifyError(errorMessage)
       return { success: false, error: errorMessage }
     } finally {
@@ -66,7 +67,7 @@ export const useAuthStore = defineStore('useAuthStore', () => {
         return { success: true, data }
       }
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Ошибка входа'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.loginError')
       notifyError(errorMessage)
       return { success: false, error: errorMessage }
     } finally {
@@ -104,7 +105,7 @@ export const useAuthStore = defineStore('useAuthStore', () => {
       const { data } = await api.post('/auth/google/init?access_type=web')
       window.location.href = data.auth_url
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'Ошибка входа'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.loginError')
       notifyError(errorMessage)
       return { success: false, error: errorMessage }
     } finally {

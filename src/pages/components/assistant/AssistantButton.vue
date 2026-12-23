@@ -16,7 +16,7 @@ const assistantStore = useAssistantStore()
   >
     <div class="assistant-fab__icon"
          :class="{ 'assistant-fab__icon--unread': assistantStore.hasUnreadReply }">
-      <span>AI</span>
+      <span>{{ t('ui.ai') }}</span>
     </div>
     <span class="assistant-fab__label q-pl-sm q-pr-xl">{{ t('assistant.btn') }}</span>
   </button>

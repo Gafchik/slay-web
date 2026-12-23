@@ -3,7 +3,7 @@
 
   import icon from 'src/assets/images/aliases/Icon.png'
 
-  const { t } = useI18n()
+  const { t, tm } = useI18n()
 </script>
 
 <template>
@@ -24,7 +24,7 @@
               <div class="col-auto section__column--left">
                 <div>
                   <p>
-                    {{ t('pages.home.aliases.before.description') }}
+                    {{ tm('pages.home.aliases.before.description') }}
                   </p>
                   <span class="badge">
                     {{ t('pages.home.aliases.before.badge') }}
@@ -137,7 +137,7 @@
           position: relative;
           width: 100%;
           max-width: 300px;
-          padding: 148px 73px 64px;
+          padding: 148px 60px 64px;
           border-radius: 32px;
           border: 2px solid rgba(126, 113, 62, 0.00);
           background: #235753;

@@ -82,7 +82,7 @@
                              unelevated
                              rounded
                              class="btn-download btn-gold">
-                        Try it Now
+                        {{ t('ui.tryNow') }}
                       </q-btn>
                     </div>
                   </div>

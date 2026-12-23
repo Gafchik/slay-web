@@ -77,7 +77,7 @@
       ogImage: { property: 'og:image', content: new URL('/og/Slay-256.png', url).href },
       ogImageAlt: {
         property: 'og:image:alt',
-        content: 'Slay desktop app showing the Projects Manager and a list of projects',
+        content: t('ui.imageAlt'),
       },
       twitterCard: { name: 'twitter:card', content: 'summary_large_image' },
     })

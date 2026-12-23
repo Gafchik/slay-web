@@ -140,6 +140,11 @@ const filteredCategories = computed(() => {
 <style scoped lang="scss">
 .faq-page {
   padding: 60px 0;
+  overflow-wrap: anywhere;
+
+  > .column {
+    max-width: 100%;
+  }
 
   @media (min-width: 77.5em) {
     padding: 74px 0;
@@ -202,7 +207,7 @@ const filteredCategories = computed(() => {
   gap: 56px 40px;
 
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -280,7 +285,7 @@ const filteredCategories = computed(() => {
   }
 
   .glass {
-    padding: 64px 40px;
+    padding: 64px clamp(12px, 4vw, 40px);
   }
 }
 

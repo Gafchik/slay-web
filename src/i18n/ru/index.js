@@ -1,11 +1,36 @@
 import faq from './faq.js'
 import assistant from './assistant.js'
 import seo from './seo.js'
+import legal from './legal.js'
 
 export default {
   ...faq,
   ...assistant,
   ...seo,
+  ui: {
+    google: 'Продолжить с Google',
+    email: 'Или по электронной почте',
+    navigation: 'Основная навигация',
+    openMenu: 'Открыть меню',
+    closeMenu: 'Закрыть меню',
+    mobileNav: 'Мобильная навигация',
+    language: 'Язык',
+    ai: 'ИИ',
+    tryNow: 'Попробовать',
+    openApp: 'Открыть Slay',
+    copyTransaction: 'Скопировать ID транзакции',
+    cancelPlan: 'Отменить подписку',
+    notFound: 'Страница не найдена',
+    home: 'На главную',
+    sessionExpired: 'Сессия истекла. Войдите снова.',
+    unknownError: 'Неизвестная ошибка',
+    connectionError: 'Нет соединения с сервером',
+    loginError: 'Ошибка входа',
+    registerError: 'Ошибка регистрации',
+    openError: 'Не удалось открыть Slay',
+    imageAlt: 'Приложение Slay с менеджером и списком проектов',
+  },
+  legal,
   routes: {
     faq: 'FAQ',
     pricing: 'Тарифные планы',
@@ -32,6 +57,7 @@ export default {
     choose: 'Выбрать {data}',
     renew: 'Продлить {data}',
     confirm: 'Подтвердить',
+    continue: 'Продолжить',
     explore: 'Перейти в «{data}»',
   },
   inputData: {
@@ -41,7 +67,8 @@ export default {
     passwordConfirmation: 'Подтвердите пароль',
     name: 'Имя',
     message: 'Сообщение',
-    agreeTos: 'Я ознакомился и согласен с'
+    agreeTos: 'Я прочитал(а) и принимаю',
+    agreePrivacy: 'Политику конфиденциальности',
   },
   validation: {
     required: 'Это поле обязательно к заполнению',

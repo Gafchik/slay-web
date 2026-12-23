@@ -1,8 +1,10 @@
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useLanguageSwitcher } from 'src/composables/useLanguageSwitcher.js'
 
 const { switchLanguage, currentLocaleKey, locales } = useLanguageSwitcher()
+const { t } = useI18n()
 
 const currentLanguage = computed(() => currentLocaleKey())
 
@@ -17,12 +19,14 @@ const localeEntries = computed(() => Object.entries(locales))
     color="primary"
     class="btn-icon btn-link"
     :label="locales[currentLanguage]?.url || 'En'"
+    :aria-label="t('ui.language')"
   >
     <q-menu class="menu-primary no-shadow">
       <q-list style="min-width: 160px">
         <q-item
           v-for="[key, locale] in localeEntries"
           :key="key"
+          :lang="key"
           clickable
           v-close-popup
           @click="switchLanguage(key)"

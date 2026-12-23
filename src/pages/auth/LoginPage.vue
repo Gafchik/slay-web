@@ -1,5 +1,6 @@
 <script setup>
   import { ref } from 'vue'
+  import { useRouter } from 'vue-router'
   import { useI18n } from 'vue-i18n'
   import { useLocaleRoute } from 'src/composables/useLocaleRoute'
 
@@ -11,6 +12,7 @@
 
   const { t } = useI18n()
   const { localeTo } = useLocaleRoute()
+  const router = useRouter()
 
   const authStore = useAuthStore()
   const { loginRequest, loginGoggleRequest } = authStore
@@ -29,7 +31,7 @@
     if (success) {
       const result = await loginRequest(email.value, password.value)
       if (result?.success) {
-        window.location.href = '/profile'
+        window.location.href = router.resolve(localeTo('profile')).href
       }
     }
   }
@@ -71,12 +73,12 @@
                             <path fill="none" d="M0 0h48v48H0z"></path>
                           </svg>
                         </div>
-                        <span class="gsi-material-button-contents">Continue with Google</span>
+                        <span class="gsi-material-button-contents">{{ t('ui.google') }}</span>
                       </div>
                     </button>
 
                     <div class="flex justify-center q-mb-md q-py-xs">
-                      <span class="divider">Or continue with email</span>
+                      <span class="divider">{{ t('ui.email') }}</span>
                     </div>
 
                     <q-input
@@ -168,6 +170,10 @@
 <style scoped lang="scss">
   .q-page {
     padding: 100px 0;
+
+    > .flex {
+      max-width: 100%;
+    }
   }
 
   .section {
@@ -185,6 +191,10 @@
 
       .col {
         position: relative;
+
+        @media (max-width: 37.49em) {
+          padding-inline: 0;
+        }
 
         &:first-child {
           display: none;
@@ -257,7 +267,11 @@
     transition: 0.25s;
     vertical-align: middle;
     white-space: nowrap;
-    min-width: min-content;
+    min-width: 0;
+
+    @media (max-width: 37.49em) {
+      padding-inline: 8px;
+    }
     border: 1px solid #0AFDFF;
     box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25), 2px 4px 4px 0 #0C2C62 inset;
 

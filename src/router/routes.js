@@ -46,19 +46,22 @@ const makeChildren = (prefix = '') => [
   {
     path: 'terms-of-services',
     name: `${prefix}terms_of_services`,
-    component: () => import('pages/info/TermsOfService.vue'),
+    component: () => import('pages/info/LegalPage.vue'),
+    props: { documentKey: 'terms' },
     meta: { seoKey: 'terms' },
   },
   {
     path: 'privacy-policy',
     name: `${prefix}privacy_policy`,
-    component: () => import('pages/info/PrivacyPolicy.vue'),
+    component: () => import('pages/info/LegalPage.vue'),
+    props: { documentKey: 'privacyPolicy' },
     meta: { seoKey: 'privacyPolicy' },
   },
   {
     path: 'refund-policy',
     name: `${prefix}refund_policy`,
-    component: () => import('pages/info/RefundPolicy.vue'),
+    component: () => import('pages/info/LegalPage.vue'),
+    props: { documentKey: 'refundPolicy' },
     meta: { seoKey: 'refundPolicy' },
   },
   {

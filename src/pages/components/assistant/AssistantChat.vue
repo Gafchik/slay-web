@@ -47,7 +47,7 @@ const pickSuggestion = (text) => {
     <div class="assistant-panel__head">
       <div class="assistant-panel__avatar"
            :class="{ 'assistant-panel__avatar--unread': assistantStore.hasUnreadReply }">
-        <span>AI</span>
+        <span>{{ t('ui.ai') }}</span>
       </div>
       <div class="assistant-panel__head-text">
         <div class="assistant-panel__title q-mb-xs">{{ t('assistant.title') }}</div>

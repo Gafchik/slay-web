@@ -1,9 +1,11 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { api } from 'src/boot/axios'
+import { i18n } from 'boot/i18n'
 import { useAppStore } from 'src/stores/app-store'
 import { usePaddle } from 'src/composables/usePaddle.js'
 import { useRouter } from 'vue-router'
+import { getRouteNameByPath } from 'src/i18n/locales'
 
 export const useBillingStore = defineStore('useBillingStore', () => {
   const appStore = useAppStore()
@@ -20,7 +22,7 @@ export const useBillingStore = defineStore('useBillingStore', () => {
       priceCards.value = data.data
       return data.data
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'error'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.unknownError')
       notifyError(errorMessage)
       return { success: false, error: errorMessage }
     } finally {
@@ -35,7 +37,7 @@ export const useBillingStore = defineStore('useBillingStore', () => {
       transactions.value = data.data
       return data.data
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'error'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.unknownError')
       notifyError(errorMessage)
       return { success: false, error: errorMessage }
     } finally {
@@ -50,7 +52,7 @@ export const useBillingStore = defineStore('useBillingStore', () => {
       subscriptions.value = data.data
       return data.data
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'error'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.unknownError')
       notifyError(errorMessage)
       return { success: false, error: errorMessage }
     } finally {
@@ -63,7 +65,7 @@ export const useBillingStore = defineStore('useBillingStore', () => {
     const paddle = await usePaddle({
       onSuccess: (eventData) => {
         router.push({
-          path: '/thank-you',
+          name: getRouteNameByPath(router.currentRoute.value.path, 'thank_you'),
           state: {
             transactionData: eventData.data
           }
@@ -87,7 +89,7 @@ export const useBillingStore = defineStore('useBillingStore', () => {
       await api.post('billing/subscription/cancel', {'paddle_id': paddle_id})
       await getSubscriptions()
     } catch (error) {
-      const errorMessage = error.response?.data?.message || 'error'
+      const errorMessage = error.response?.data?.message || i18n.global.t('ui.unknownError')
       notifyError(errorMessage)
       return { success: false, error: errorMessage }
     } finally {

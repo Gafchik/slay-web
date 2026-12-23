@@ -1,17 +1,42 @@
 import faq from './faq.js'
 import assistant from './assistant.js'
 import seo from './seo.js'
+import legal from './legal.js'
 
 export default {
   ...faq,
   ...assistant,
   ...seo,
+  ui: {
+    google: 'Continua con Google',
+    email: 'Oppure usa l’email',
+    navigation: 'Navigazione principale',
+    openMenu: 'Apri menu',
+    closeMenu: 'Chiudi menu',
+    mobileNav: 'Navigazione mobile',
+    language: 'Lingua',
+    ai: 'IA',
+    tryNow: 'Prova ora',
+    openApp: 'Apri Slay',
+    copyTransaction: 'Copia ID transazione',
+    cancelPlan: 'Annulla abbonamento',
+    notFound: 'Pagina non trovata',
+    home: 'Torna alla home',
+    sessionExpired: 'Sessione scaduta. Accedi di nuovo.',
+    unknownError: 'Errore sconosciuto',
+    connectionError: 'Connessione al server assente',
+    loginError: 'Accesso non riuscito',
+    registerError: 'Registrazione non riuscita',
+    openError: 'Impossibile aprire Slay',
+    imageAlt: 'App Slay con il gestore e l’elenco dei progetti',
+  },
+  legal,
   routes: {
     faq: 'FAQ',
     pricing: 'Prezzi',
     contacts: 'Contattaci',
-    terms: 'Termini e Privacy',
-    privacyPolicy: 'Informativa privacy',
+    terms: 'Termini di servizio',
+    privacyPolicy: 'Informativa sulla privacy',
     refundPolicy: 'Politica di rimborso',
     feature: 'Funzionalità',
     download: 'Scarica',
@@ -32,6 +57,7 @@ export default {
     choose: 'Scegli {data}',
     renew: 'Rinnova {data}',
     confirm: 'Conferma',
+    continue: 'Continua',
     explore: 'Esplora la sezione {data}',
   },
   inputData: {
@@ -41,6 +67,8 @@ export default {
     passwordConfirmation: 'Conferma la password',
     name: 'Nome',
     message: 'Messaggio',
+    agreeTos: 'Ho letto e accetto i',
+    agreePrivacy: 'l’Informativa sulla privacy',
   },
   validation: {
     required: 'Questo campo è obbligatorio',

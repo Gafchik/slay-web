@@ -59,7 +59,7 @@
               <div class="col">
                 <div class="section__column section__column--right">
                   <div class="section__column-content column items-center">
-                    <span class="q-pb-lg">
+                    <span class="q-pb-lg text-center">
                       {{ t('pages.home.distinction.features.title') }}
                     </span>
                     <div class="price q-mb-lg">
@@ -239,11 +239,15 @@
 
           &__section {
             flex-direction: row;
+            gap: 6px;
           }
 
           &__label {
-            white-space: nowrap;
             margin: 0;
+
+            &:last-child {
+              flex-shrink: 0;
+            }
           }
 
           &:last-child {
@@ -316,11 +320,14 @@
 
         .price {
           span {
+            text-align: center;
+            font-size: clamp(24px, 8vw, 38px);
+
             &:before {
               bottom: -20px;
               left: -50%;
               right: -50%;
-              width: 170%;
+              width: min(150%, 85vw);
 
               @media (min-width: 37.5em) {
                 width: 150%;

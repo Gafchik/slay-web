@@ -5,6 +5,7 @@
   import { storeToRefs } from 'pinia'
 
   import { useLocaleRoute } from 'src/composables/useLocaleRoute'
+  import { getIntlLocaleByI18n } from 'src/i18n/locales'
 
   import { useBillingStore } from 'stores/billing-store.js'
   import { useAuthStore } from 'stores/auth-store.js'
@@ -17,6 +18,9 @@
   const { localeTo } = useLocaleRoute()
 
   const language = computed(() => locale.value.split('-')[0])
+  const priceFormat = computed(() => new Intl.NumberFormat(getIntlLocaleByI18n(locale.value), {
+    style: 'currency', currency: 'USD',
+  }))
 
   const billingStore = useBillingStore()
   const {getPrices, checkout} = billingStore
@@ -75,7 +79,7 @@
       period: getText(`pricing.cards.${key}.period`),
       list: getList(`pricing.cards.${key}.list`).map(resolveText).filter(Boolean),
       price: amount != null && String(amount).trim() && Number.isFinite(Number(amount))
-        ? (Number(amount) / 100).toFixed(2)
+        ? priceFormat.value.format(Number(amount) / 100)
         : null,
       price_id: apiData?.price_id,
     }
@@ -150,7 +154,7 @@
                         <span class="card-badge" v-if="item.badge">{{item.badge}}</span>
                       </h2>
                       <p v-if="item.price !== null" class="card-price">
-                        ${{item.price}} <span class="card-price--period">/ {{item.period}}</span>
+                        {{ item.price }} <span class="card-price--period">/ {{item.period}}</span>
                       </p>
                     </div>
                     <div v-if="item.discountPrice || item.list.length" class="card__main column q-mb-md">

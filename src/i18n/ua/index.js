@@ -1,11 +1,36 @@
 import faq from './faq.js'
 import assistant from './assistant.js'
 import seo from './seo.js'
+import legal from './legal.js'
 
 export default {
   ...faq,
   ...assistant,
   ...seo,
+  ui: {
+    google: 'Продовжити з Google',
+    email: 'Або електронною поштою',
+    navigation: 'Основна навігація',
+    openMenu: 'Відкрити меню',
+    closeMenu: 'Закрити меню',
+    mobileNav: 'Мобільна навігація',
+    language: 'Мова',
+    ai: 'ШІ',
+    tryNow: 'Спробувати',
+    openApp: 'Відкрити Slay',
+    copyTransaction: 'Скопіювати ID транзакції',
+    cancelPlan: 'Скасувати підписку',
+    notFound: 'Сторінку не знайдено',
+    home: 'На головну',
+    sessionExpired: 'Сеанс завершено. Увійдіть знову.',
+    unknownError: 'Невідома помилка',
+    connectionError: 'Немає з’єднання із сервером',
+    loginError: 'Помилка входу',
+    registerError: 'Помилка реєстрації',
+    openError: 'Не вдалося відкрити Slay',
+    imageAlt: 'Застосунок Slay із менеджером та списком проєктів',
+  },
+  legal,
   routes: {
     faq: 'FAQ',
     pricing: 'Тарифні плани',
@@ -32,6 +57,7 @@ export default {
     choose: 'Обрати {data}',
     renew: 'Продовжити {data}',
     confirm: 'Підтвердити',
+    continue: 'Продовжити',
     explore: 'Перейти до розділу «{data}»',
   },
   inputData: {
@@ -41,7 +67,8 @@ export default {
     passwordConfirmation: 'Підтвердіть пароль',
     name: 'Ім\'я',
     message: 'Повідомлення',
-    agreeTos: 'Я прочитав(-ла) та погоджуюся з'
+    agreeTos: 'Я прочитав(-ла) і приймаю',
+    agreePrivacy: 'Політику конфіденційності',
   },
   validation: {
     required: 'Це поле обов\'язкове для заповнення',

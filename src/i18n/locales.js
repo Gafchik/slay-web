@@ -1,4 +1,4 @@
-export const DEFAULT_LOCALE = 'en-US'
+export const DEFAULT_LOCALE = 'en'
 
 export const LOCALES = {
   en: {
@@ -28,7 +28,28 @@ export const LOCALES = {
     url: 'it',
     routePrefix: 'it_',
     label: 'Italiano',
-  }
+  },
+  de: {
+    i18n: 'de',
+    intl: 'de-DE',
+    url: 'de',
+    routePrefix: 'de_',
+    label: 'Deutsch',
+  },
+  fr: {
+    i18n: 'fr',
+    intl: 'fr-FR',
+    url: 'fr',
+    routePrefix: 'fr_',
+    label: 'Français',
+  },
+  es: {
+    i18n: 'es',
+    intl: 'es-ES',
+    url: 'es',
+    routePrefix: 'es_',
+    label: 'Español',
+  },
 }
 
 export const getLocaleByUrl = (path) => {
@@ -51,13 +72,16 @@ export const getRoutePrefixByPath = (path) => {
   return matched?.routePrefix || LOCALES.en.routePrefix
 }
 
+const browserLanguages = () => {
+  if (typeof navigator === 'undefined') return []
+  return navigator.languages?.length ? navigator.languages : [navigator.language].filter(Boolean)
+}
+
 export const detectBrowserLocale = () => {
-  const browserLocale = navigator.language?.toLowerCase() || ''
-
-  if (browserLocale.startsWith('ru')) return 'ru'
-  if (browserLocale.startsWith('uk')) return 'ua'
-  if (browserLocale.startsWith('it')) return 'it'
-
+  for (const language of browserLanguages()) {
+    const key = language.split('-')[0].toLowerCase()
+    if (LOCALES[key]?.i18n) return LOCALES[key].i18n
+  }
   return DEFAULT_LOCALE
 }
 
@@ -95,6 +119,10 @@ export const getRouteKeyFromName = (routeName = '') => {
 }
 
 export const getIntlLocaleByI18n = (locale) => {
+  if (locale === 'es') {
+    const spanish = browserLanguages().find(lang => /^es-(?:[a-z]{2}|\d{3})$/i.test(lang))
+    if (spanish) return spanish
+  }
   const matched = Object.values(LOCALES).find(
     item => item.i18n === locale
   )

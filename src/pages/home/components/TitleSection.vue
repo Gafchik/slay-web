@@ -202,6 +202,14 @@
       .q-item {
         padding: 0 10px;
 
+        @media (max-width: 24em) {
+          padding-inline: 4px;
+
+          .q-item__body {
+            padding-inline: 6px;
+          }
+        }
+
         &__body {
           position: relative;
           padding: 0 16px 16px;

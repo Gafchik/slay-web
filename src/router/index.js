@@ -1,6 +1,5 @@
 import { defineRouter } from '#q-app/wrappers'
 import {
-  DEFAULT_LOCALE,
   getLocaleByUrl,
   getRoutePrefixByPath,
   detectBrowserLocale,
@@ -35,46 +34,24 @@ export default defineRouter(function () {
     const currentLocale = getLocaleByUrl(to.path)
     const localePrefix = getRoutePrefixByPath(to.path)
 
-    i18n.global.locale.value = currentLocale
-
     if (!process.env.SERVER) {
-      const cameFromExplicitEnglishUrl =
-        to.redirectedFrom?.path === '/en' ||
-        to.redirectedFrom?.path?.startsWith('/en/')
-
-      if (cameFromExplicitEnglishUrl) {
-        localStorage.setItem(LOCALE_STORAGE_KEY, DEFAULT_LOCALE)
-      } else {
-        localStorage.setItem(LOCALE_STORAGE_KEY, currentLocale)
-      }
-
-      if (to.path === '/') {
-        const savedLocale = localStorage.getItem(LOCALE_STORAGE_KEY)
-
-        if (savedLocale && savedLocale !== DEFAULT_LOCALE) {
-          const savedLocaleUrl = getUrlByI18nLocale(savedLocale)
-
-          if (savedLocaleUrl) {
-            next(`/${savedLocaleUrl}`)
-            return
-          }
-        }
-
-        if (!savedLocale) {
-          const browserLocale = detectBrowserLocale()
-
-          if (browserLocale !== DEFAULT_LOCALE) {
-            const localeUrl = getUrlByI18nLocale(browserLocale)
-
-            if (localeUrl) {
-              next(`/${localeUrl}`)
-              return
-            }
-          }
+      if (to.path === '/auth/callback') {
+        const url = getUrlByI18nLocale(localStorage.getItem(LOCALE_STORAGE_KEY))
+        if (url) {
+          return next({ path: `/${url}/auth/callback`, query: to.query, hash: to.hash, replace: true })
         }
       }
+      if (to.path === '/' && !to.redirectedFrom && !from.name) {
+        const preferred = localStorage.getItem(LOCALE_STORAGE_KEY) || detectBrowserLocale()
+        const url = getUrlByI18nLocale(preferred)
+        if (url) {
+          return next({ path: `/${url}`, query: to.query, hash: to.hash, replace: true })
+        }
+      }
+      localStorage.setItem(LOCALE_STORAGE_KEY, currentLocale)
     }
 
+    i18n.global.locale.value = currentLocale
     const authStore = useAuthStore()
     const isAuthenticated = await authStore.checkAuth()
 
