@@ -6,40 +6,42 @@ const { t, tm } = useI18n()
 </script>
 
 <template>
-  <section class="section q-pt-xl">
-    <div class="section__body q-pt-xl">
-      <div class="container">
-        <div class="container-fluid">
-          <div class="section__head q-mb-xl text-center">
-            <h1 class="gradient-text">
-              {{t(`routes.${documentKey}`)}}
-            </h1>
-          </div>
-          <div class="section__main q-mb-xl">
-            <small>{{ t('legal.updated') }}</small>
-            <template v-for="(section, index) in tm(`legal.${documentKey}`)" :key="index">
-              <h3>{{ index + 1 }}. {{ section.title }}</h3>
-              <template v-for="(block, row) in section.body" :key="row">
-                <ul v-if="Array.isArray(block)">
-                  <li v-for="(item, line) in block" :key="line">
-                    <i18n-t :keypath="`legal.${documentKey}[${index}].body[${row}][${line}]`" scope="global">
+  <q-page>
+    <section class="section q-pt-xl">
+      <div class="section__body q-pt-xl">
+        <div class="container">
+          <div class="container-fluid">
+            <div class="section__head q-mb-xl text-center">
+              <h1 class="gradient-text">
+                {{t(`routes.${documentKey}`)}}
+              </h1>
+            </div>
+            <div class="section__main q-mb-xl">
+              <small>{{ t('legal.updated') }}</small>
+              <template v-for="(section, index) in tm(`legal.${documentKey}`)" :key="index">
+                <h3>{{ index + 1 }}. {{ section.title }}</h3>
+                <template v-for="(block, row) in section.body" :key="row">
+                  <ul v-if="Array.isArray(block)">
+                    <li v-for="(item, line) in block" :key="line">
+                      <i18n-t :keypath="`legal.${documentKey}[${index}].body[${row}][${line}]`" scope="global">
+                        <template #paddle><a href="https://www.paddle.com/" target="_blank" rel="noopener">Paddle</a></template>
+                      </i18n-t>
+                    </li>
+                  </ul>
+                  <p v-else>
+                    <i18n-t :keypath="`legal.${documentKey}[${index}].body[${row}]`" scope="global">
+                      <template #email><a href="mailto:info@slay-app.dev">info@slay-app.dev</a></template>
                       <template #paddle><a href="https://www.paddle.com/" target="_blank" rel="noopener">Paddle</a></template>
                     </i18n-t>
-                  </li>
-                </ul>
-                <p v-else>
-                  <i18n-t :keypath="`legal.${documentKey}[${index}].body[${row}]`" scope="global">
-                    <template #email><a href="mailto:info@slay-app.dev">info@slay-app.dev</a></template>
-                    <template #paddle><a href="https://www.paddle.com/" target="_blank" rel="noopener">Paddle</a></template>
-                  </i18n-t>
-                </p>
+                  </p>
+                </template>
               </template>
-            </template>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </q-page>
 </template>
 
 <style scoped lang="scss">
