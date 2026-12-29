@@ -1592,6 +1592,11 @@ export default {
           title: 'Server',
           description: 'Connettiti ai server e gestisci ambienti e file remoti.'
         },
+        {
+          icon: 'database',
+          title: 'Database',
+          description: 'Esegui query SQL, esplora le tabelle e modifica i singoli record.'
+        },
       ],
     },
     faq: {

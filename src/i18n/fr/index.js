@@ -1591,6 +1591,11 @@ export default {
           title: 'Serveurs',
           description: 'Connectez-vous aux serveurs et gérez les environnements et fichiers distants.'
         },
+        {
+          icon: 'database',
+          title: 'Bases de données',
+          description: 'Exécutez des requêtes SQL, parcourez les tables et modifiez les enregistrements.'
+        },
       ],
     },
     faq: {

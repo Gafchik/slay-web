@@ -1591,6 +1591,11 @@ export default {
           title: 'Server',
           description: 'Verbinde dich mit Servern und verwalte entfernte Umgebungen und Dateien.'
         },
+        {
+          icon: 'database',
+          title: 'Datenbanken',
+          description: 'Führe SQL-Abfragen aus, durchsuche Tabellen und bearbeite Datensätze.'
+        },
       ],
     },
     faq: {

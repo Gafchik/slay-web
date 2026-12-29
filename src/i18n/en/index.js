@@ -1591,6 +1591,11 @@ export default {
           title: 'Servers',
           description: 'Connect to servers and manage remote environments and files.'
         },
+        {
+          icon: 'database',
+          title: 'Database',
+          description: 'Run SQL queries, explore tables and edit individual records.'
+        },
       ],
     },
     faq: {
