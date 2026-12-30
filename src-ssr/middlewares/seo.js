@@ -92,12 +92,12 @@ export default defineSsrMiddleware(({ app, resolve }) => {
 
   app.get(resolve.urlPath('/sitemap.xml'), async (request, reply) => {
     const sitemap = buildSitemap(origin, pages, (await loadContent()).hidden)
-    reply.type('application/xml; charset=utf-8').header('cache-control', 'public, max-age=300').send(sitemap)
+    return reply.type('application/xml; charset=utf-8').header('cache-control', 'public, max-age=300').send(sitemap)
   })
 
   app.get(resolve.urlPath('/robots.txt'), async (request, reply) => {
     const robots = buildRobots(origin, indexable, (await loadContent()).robotsExtra)
-    reply.type('text/plain; charset=utf-8').header('cache-control', 'public, max-age=300').send(robots)
+    return reply.type('text/plain; charset=utf-8').header('cache-control', 'public, max-age=300').send(robots)
   })
 
   app.get(resolve.urlPath('/_site/messages.json'), (request, reply) => {
