@@ -1506,6 +1506,10 @@ export default {
     ]
   },
   pricing: {
+    access: {
+      trial: "You are on a free trial until {date}. You can choose a paid plan in your profile.",
+      subscription: "You already have an active subscription. You can manage it in your profile.",
+    },
     title: 'Start with 30 days free, or select a paid option whenever you\'re ready.',
     subtitle: 'Available after your free trial',
     description: 'Paid subscriptions renew automatically until canceled. Access continues until the end of the billing period. Taxes may apply at checkout based on your location.',

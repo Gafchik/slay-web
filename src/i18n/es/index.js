@@ -1506,6 +1506,10 @@ export default {
     ]
   },
   pricing: {
+    access: {
+      trial: "Tienes una prueba gratuita hasta el {date}. Puedes elegir un plan de pago en tu perfil.",
+      subscription: "Ya tienes una suscripción activa. Puedes gestionarla en tu perfil.",
+    },
     title: 'Empieza con 30 días gratis o elige un plan de pago cuando quieras.',
     subtitle: 'Disponible después de la prueba',
     description: 'Los planes de pago se renuevan automáticamente hasta que los canceles. El acceso continúa hasta el final del período facturado. Según tu ubicación, pueden aplicarse impuestos al pagar.',

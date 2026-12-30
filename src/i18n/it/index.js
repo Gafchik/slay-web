@@ -1507,6 +1507,10 @@ export default {
     ]
   },
   pricing: {
+    access: {
+      trial: "Sei in prova gratuita fino al {date}. Puoi scegliere un piano a pagamento nel tuo profilo.",
+      subscription: "Hai già un abbonamento attivo. Puoi gestirlo nel tuo profilo.",
+    },
     title: 'Inizia con 30 giorni gratuiti oppure scegli un’opzione a pagamento quando vuoi.',
     subtitle: 'Disponibile dopo il periodo di prova gratuito',
     description: 'Gli abbonamenti a pagamento si rinnovano automaticamente fino alla cancellazione. L’accesso continua fino alla fine del periodo di fatturazione. Al momento del pagamento potrebbero essere applicate imposte in base alla tua posizione.',

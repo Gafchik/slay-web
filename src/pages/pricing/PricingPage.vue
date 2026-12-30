@@ -3,6 +3,7 @@
   import { computed } from 'vue'
   import { useRouter } from 'vue-router'
   import { storeToRefs } from 'pinia'
+  import { Notify } from 'quasar'
 
   import { useLocaleRoute } from 'src/composables/useLocaleRoute'
   import { getIntlLocaleByI18n } from 'src/i18n/locales'
@@ -85,6 +86,27 @@
     }
   }))
 
+  const notifyAccess = () => {
+    const trialEndsAt = user.value?.trial_ends_at ? new Date(user.value.trial_ends_at) : null
+    const onTrial = user.value?.has_active_trial && !user.value?.has_active_subscription
+
+    Notify.create({
+      message: onTrial
+        ? t('pricing.access.trial', {
+          date: trialEndsAt
+            ? new Intl.DateTimeFormat(getIntlLocaleByI18n(locale.value), { dateStyle: 'long' }).format(trialEndsAt)
+            : '',
+        })
+        : t('pricing.access.subscription'),
+      icon: 'info',
+      textColor: 'black',
+      classes: 'glass',
+      position: 'top',
+      timeout: 5000,
+      actions: [{ icon: 'close', color: 'black' }],
+    })
+  }
+
   const clickStartBtn = (priceId) => {
     if (!isLoggedIn.value) {
       router.push(localeTo('login'))
@@ -92,7 +114,8 @@
     }
 
     if (hasActiveAccess.value) {
-      router.push(localeTo('download'))
+      notifyAccess()
+      router.push(localeTo('profile'))
       return
     }
 

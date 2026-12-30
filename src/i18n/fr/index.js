@@ -1506,6 +1506,10 @@ export default {
     ]
   },
   pricing: {
+    access: {
+      trial: "Vous êtes en période d'essai gratuite jusqu'au {date}. Vous pouvez choisir une offre payante dans votre profil.",
+      subscription: "Vous avez déjà un abonnement actif. Vous pouvez le gérer dans votre profil.",
+    },
     title: 'Commencez par 30 jours gratuits ou choisissez une formule payante quand vous le souhaitez.',
     subtitle: 'Disponible après l’essai',
     description: 'Les abonnements payants sont renouvelés automatiquement jusqu’à résiliation. L’accès reste actif jusqu’à la fin de la période facturée. Des taxes peuvent s’ajouter selon votre lieu de résidence.',

@@ -1506,6 +1506,10 @@ export default {
     ]
   },
   pricing: {
+    access: {
+      trial: "Deine kostenlose Testphase läuft bis {date}. Einen kostenpflichtigen Tarif kannst du in deinem Profil wählen.",
+      subscription: "Du hast bereits ein aktives Abonnement. Du kannst es in deinem Profil verwalten.",
+    },
     title: 'Teste Slay 30 Tage kostenlos oder wähle jederzeit einen kostenpflichtigen Tarif.',
     subtitle: 'Nach der Testphase verfügbar',
     description: 'Abos verlängern sich automatisch bis zur Kündigung. Dein Zugang bleibt bis zum Ende des Abrechnungszeitraums bestehen. Je nach Standort können beim Kauf Steuern anfallen.',
