@@ -337,9 +337,7 @@
               <div class="projects-grid">
                 <div class="projects-copy">
                   <div class="section__heading">
-                    <h1 class="section__title q-mb-sm">
-                      {{ t('pages.features.projectsManager.title') }}
-                    </h1>
+                    <SeoHeading text-key="pages.features.projectsManager.title" :level="1" class="section__title q-mb-sm" />
                     <div class="section__intro q-mb-xl">
                       <p class="q-pb-md">
                         {{ t('pages.features.projectsManager.subtitle') }}

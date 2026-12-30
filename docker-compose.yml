@@ -1,0 +1,25 @@
+name: slay-site
+
+services:
+  site:
+    build: .
+    image: slay-site
+    environment:
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://web/api}
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-http://127.0.0.1:8080/api}
+      SITE_ORIGIN: ${SITE_ORIGIN:-http://localhost:3100}
+      DOWNLOAD_BASE_URL: ${DOWNLOAD_BASE_URL:-https://downloads.slay-app.dev}
+      PADDLE_ENV: ${PADDLE_ENV:-sandbox}
+      PADDLE_CLIENT_SIDE_TOKEN: ${PADDLE_CLIENT_SIDE_TOKEN:-}
+      SITE_SERVICE_TOKEN: ${SITE_SERVICE_TOKEN:-}
+      SITE_INDEXABLE: ${SITE_INDEXABLE:-true}
+    ports:
+      - "127.0.0.1:${FORWARD_SITE_PORT:-3100}:3000"
+    networks:
+      - slay
+    restart: unless-stopped
+
+networks:
+  slay:
+    name: slay_default
+    external: true

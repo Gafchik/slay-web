@@ -20,7 +20,7 @@ const openMail = () => {
       <div class="container">
         <div class="section__body column items-center">
           <div class="section__title text-center q-mb-xl">
-            <h2 class="gradient-text">{{t('routes.contacts')}}</h2>
+            <SeoHeading text-key="routes.contacts" :level="1" :look="2" class="gradient-text" />
             <p>{{t('text.haveQuestion')}}</p>
           </div>
 

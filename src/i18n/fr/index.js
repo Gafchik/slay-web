@@ -835,7 +835,7 @@ export default {
         title: 'Serveurs',
         home: {
           title: 'Accédez aux serveurs de développement depuis Slay',
-          note: 'MOTS DE PASSE · COFFRE-FORT CHIFFRÉ',
+          note: 'SERVEURS · SSH ET SFTP',
           description: 'Enregistrez vos connexions SSH, ouvrez un terminal, gérez les fichiers distants, transférez des données et redirigez des ports dans le même espace.',
           list: [
             {
@@ -1714,5 +1714,18 @@ export default {
     semiannually: 'tous les six mois',
     annually: 'chaque année',
     option: 'OPTION'
+  },
+  consent: {
+    title: 'Paramètres des cookies',
+    text: 'Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous utilisons aussi des cookies d’analyse pour comprendre l’utilisation du site.',
+    accept: 'Accepter',
+    decline: 'Refuser',
+    settings: 'Paramétrer',
+    save: 'Enregistrer',
+    necessary: 'Nécessaires',
+    necessaryHint: 'Connexion, langue et ce choix. Toujours actifs.',
+    analytics: 'Analyse',
+    analyticsHint: 'Google Analytics et Microsoft Clarity nous aident à améliorer le site.',
+    footerLink: 'Paramètres des cookies',
   },
 }

@@ -75,9 +75,7 @@
                 <span class="note q-mb-lg">
                   {{ t('pages.features.passwords.note') }}
                 </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.passwords.home.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.passwords.home.title" :level="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-xl">
                 {{ t('pages.features.passwords.home.description') }}
               </p>
@@ -116,9 +114,7 @@
               <span class="note q-mb-lg">
                 {{ t('pages.features.passwords.security.note') }}
               </span>
-              <h1 class="section__title q-mb-lg"
-                  v-html="t('pages.features.passwords.security.title')">
-              </h1>
+              <SeoHeading text-key="pages.features.passwords.security.title" :level="2" :look="1" class="section__title q-mb-lg" html />
               <p class="section__description">
                 {{ t('pages.features.passwords.security.description') }}
               </p>
@@ -197,9 +193,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.passwords.steps.note') }}
               </span>
-              <h1 class="section__title">
-                {{ t('pages.features.passwords.steps.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.passwords.steps.title" :level="2" :look="1" class="section__title" />
             </div>
             <div class="section__main">
               <q-list class="flex">
@@ -249,9 +243,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.passwords.organize.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.passwords.organize.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.passwords.organize.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.passwords.organize.description') }}
               </p>
@@ -338,9 +330,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.passwords.integration.note') }}
               </span>
-              <h1 class="section__title">
-                {{ t('pages.features.passwords.integration.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.passwords.integration.title" :level="2" :look="1" class="section__title" />
               <p class="section__description">
                 {{ t('pages.features.passwords.integration.description') }}
               </p>
@@ -390,9 +380,7 @@
               <span class="note q-mb-lg">
                 {{ t('pages.features.passwords.faq.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.passwords.faq.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.passwords.faq.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.passwords.faq.description') }}
               </p>
@@ -435,9 +423,7 @@
         <div class="container-fluid">
           <div class="section__body">
             <div class="section__main column justify-center items-center">
-              <h1 class="section__title q-mb-md">
-                {{t('pages.features.passwords.cta.title')}}
-              </h1>
+              <SeoHeading text-key="pages.features.passwords.cta.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__subtitle q-mb-md">
                 {{ t('pages.features.passwords.cta.subtitle') }}
               </p>

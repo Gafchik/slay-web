@@ -836,7 +836,7 @@ export default {
         title: 'Server',
         home: {
           title: 'Connettiti ai server di sviluppo direttamente da Slay',
-          note: 'PASSWORD · ARCHIVIO CIFRATO',
+          note: 'SERVER · SSH E SFTP',
           description: 'Salva le connessioni SSH, apri un terminale, gestisci i file remoti, trasferisci dati e configura l’inoltro delle porte nello stesso ambiente di lavoro.',
           list: [
             {
@@ -1716,5 +1716,18 @@ export default {
     semiannually: 'ogni 6 mesi',
     annually: 'annuale',
     option: 'OPZIONE',
+  },
+  consent: {
+    title: 'Impostazioni cookie',
+    text: 'Usiamo i cookie necessari per far funzionare il sito. Con il tuo consenso usiamo anche cookie analitici per capire come viene usato il sito.',
+    accept: 'Accetta',
+    decline: 'Rifiuta',
+    settings: 'Impostazioni',
+    save: 'Salva',
+    necessary: 'Necessari',
+    necessaryHint: 'Accesso, lingua e questa scelta. Sempre attivi.',
+    analytics: 'Analitici',
+    analyticsHint: 'Google Analytics e Microsoft Clarity ci aiutano a migliorare il sito.',
+    footerLink: 'Impostazioni cookie',
   },
 }

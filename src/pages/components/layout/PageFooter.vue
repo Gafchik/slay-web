@@ -1,10 +1,12 @@
 <script setup>
   import { useI18n } from 'vue-i18n'
   import { useLocaleRoute } from 'src/composables/useLocaleRoute.js'
+  import { useConsent } from 'src/composables/useConsent'
   import Logotype from 'assets/images/Logotype.svg'
 
   const { t } = useI18n()
   const { localeTo } = useLocaleRoute()
+  const { openSettings } = useConsent()
 </script>
 
 <template>
@@ -157,6 +159,16 @@
                     class="btn-link"
                     :label="t('routes.refundPolicy')"
                     :to="localeTo('refund_policy')"
+                  />
+                </q-item>
+                <q-item class="q-pa-none">
+                  <q-btn
+                    flat
+                    dense
+                    no-caps
+                    class="btn-link"
+                    :label="t('consent.footerLink')"
+                    @click="openSettings"
                   />
                 </q-item>
               </q-list>

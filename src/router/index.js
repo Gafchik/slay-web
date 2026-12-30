@@ -13,7 +13,6 @@ import {
 } from 'vue-router'
 import routes from './routes'
 import { useAuthStore } from 'src/stores/auth-store'
-import { i18n } from 'boot/i18n'
 
 const LOCALE_STORAGE_KEY = 'app-locale'
 
@@ -51,7 +50,10 @@ export default defineRouter(function () {
       localStorage.setItem(LOCALE_STORAGE_KEY, currentLocale)
     }
 
-    i18n.global.locale.value = currentLocale
+    if (process.env.SERVER) {
+      return next()
+    }
+
     const authStore = useAuthStore()
     const isAuthenticated = await authStore.checkAuth()
 

@@ -55,7 +55,8 @@ html {
   }
 }
 
-h1 {
+h1,
+.look-h1 {
   font-size: 1.75em; // 28px
   line-height: 120%;
   font-weight: 600;
@@ -81,7 +82,8 @@ h1 {
   }
 }
 
-h2 {
+h2,
+.look-h2 {
   font-size: 1.375em; // 22px
   line-height: normal;
   font-weight: 600;
@@ -107,7 +109,8 @@ h2 {
   }
 }
 
-h3 {
+h3,
+.look-h3 {
   font-size: 1.25em; // 20px
   line-height: normal;
   font-weight: 500;
@@ -945,4 +948,10 @@ p {
   100% {
     background-position: 0% 50%;
   }
+}
+
+html[data-i18n-keys] body * {
+  overflow-wrap: anywhere;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
 }

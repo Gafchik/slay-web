@@ -19,9 +19,15 @@
 </template>
 
 <script setup>
+import { useSSRContext } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocaleRoute } from 'src/composables/useLocaleRoute'
 
 const { t } = useI18n()
 const { localeTo } = useLocaleRoute()
+
+if (process.env.SERVER) {
+  const ssrContext = useSSRContext()
+  if (ssrContext) ssrContext.statusCode = 404
+}
 </script>

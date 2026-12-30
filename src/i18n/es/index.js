@@ -835,7 +835,7 @@ export default {
         title: 'Servidores',
         home: {
           title: 'Conéctate a servidores de desarrollo sin salir de Slay',
-          note: 'CONTRASEÑAS · BÓVEDA CIFRADA',
+          note: 'SERVIDORES · SSH Y SFTP',
           description: 'Guarda conexiones SSH, abre una terminal, gestiona archivos remotos, transfiere datos y redirige puertos desde el mismo espacio.',
           list: [
             {
@@ -1714,5 +1714,18 @@ export default {
     semiannually: 'semestral',
     annually: 'anual',
     option: 'OPCIÓN'
+  },
+  consent: {
+    title: 'Configuración de cookies',
+    text: 'Usamos cookies necesarias para que el sitio funcione. Con tu consentimiento también usamos cookies analíticas para entender cómo se usa el sitio.',
+    accept: 'Aceptar',
+    decline: 'Rechazar',
+    settings: 'Configurar',
+    save: 'Guardar',
+    necessary: 'Necesarias',
+    necessaryHint: 'Inicio de sesión, idioma y esta elección. Siempre activas.',
+    analytics: 'Analíticas',
+    analyticsHint: 'Google Analytics y Microsoft Clarity nos ayudan a mejorar el sitio.',
+    footerLink: 'Configuración de cookies',
   },
 }

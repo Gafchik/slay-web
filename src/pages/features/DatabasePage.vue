@@ -99,9 +99,7 @@ import { computed } from 'vue'
                 <span class="note q-mb-md">
                   {{ t('pages.features.database.home.note') }}
                 </span>
-                <h1 class="section__title q-mb-lg">
-                  {{ t('pages.features.database.home.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.database.home.title" :level="1" class="section__title q-mb-lg" />
                 <p class="section__description q-mb-lg">
                   {{ t('pages.features.database.home.description') }}
                 </p>
@@ -129,9 +127,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.workflow.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.workflow.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.workflow.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-lg">
                 {{ t('pages.features.database.workflow.description') }}
               </p>
@@ -171,9 +167,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.steps.note') }}
               </span>
-              <h1 class="section__title">
-                {{ t('pages.features.database.steps.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.steps.title" :level="2" :look="1" class="section__title" />
             </div>
             <div class="section__main">
               <q-list class="flex">
@@ -201,9 +195,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.starts.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.starts.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.starts.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-lg">
                 {{ t('pages.features.database.starts.description') }}
               </p>
@@ -245,9 +237,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.supports.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.supports.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.supports.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-lg">
                 {{ t('pages.features.database.supports.description') }}
               </p>
@@ -316,9 +306,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.sql.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.sql.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.sql.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-lg">
                 {{ t('pages.features.database.sql.description') }}
               </p>
@@ -392,9 +380,7 @@ import { computed } from 'vue'
               </span>
               <div class="section__head-heating row">
                 <div class="col q-pr-xl">
-                  <h1 class="section__title q-mb-md">
-                    {{ t('pages.features.database.grid.title') }}
-                  </h1>
+                  <SeoHeading text-key="pages.features.database.grid.title" :level="2" :look="1" class="section__title q-mb-md" />
                 </div>
                 <div class="col">
                   <p class="section__description">
@@ -431,9 +417,7 @@ import { computed } from 'vue'
                 <span class="note q-mb-md">
                 {{ t('pages.features.database.sqlPreview.note') }}
               </span>
-                <h1 class="section__title q-mb-md">
-                  {{ t('pages.features.database.sqlPreview.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.database.sqlPreview.title" :level="2" :look="1" class="section__title q-mb-md" />
                 <p class="section__description q-mb-sm"
                    v-for="item in previewDescriptionList"
                    :key="item.id">
@@ -465,9 +449,7 @@ import { computed } from 'vue'
                 <span class="note q-mb-md">
                   {{ t('pages.features.database.diagram.note') }}
                 </span>
-                <h1 class="section__title q-mb-md">
-                  {{ t('pages.features.database.diagram.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.database.diagram.title" :level="2" :look="1" class="section__title q-mb-md" />
               </div>
               <p class="section__description q-mb-md"
                  v-for="item in diagramDescriptionList"
@@ -493,9 +475,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.sqlBeyond.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.sqlBeyond.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.sqlBeyond.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-sm">
                 {{ t('pages.features.database.sqlBeyond.description') }}
               </p>
@@ -524,9 +504,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.import.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.import.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.import.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-md"
                  v-for="item in importDescriptionList"
                  :key="item.id">
@@ -562,9 +540,7 @@ import { computed } from 'vue'
               <span class="note q-mb-md">
                 {{ t('pages.features.database.security.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.security.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.security.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.database.security.description') }}
               </p>
@@ -660,9 +636,7 @@ import { computed } from 'vue'
               <span class="note q-mb-lg">
                 {{ t('pages.features.database.faq.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.database.faq.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.database.faq.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.database.faq.description') }}
               </p>
@@ -705,9 +679,7 @@ import { computed } from 'vue'
         <div class="container-fluid">
           <div class="section__body">
             <div class="section__main column justify-center items-center">
-              <h1 class="section__title q-mb-md">
-                {{t('pages.features.database.cta.title')}}
-              </h1>
+              <SeoHeading text-key="pages.features.database.cta.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__subtitle q-mb-md">
                 {{ t('pages.features.database.cta.subtitle') }}
               </p>

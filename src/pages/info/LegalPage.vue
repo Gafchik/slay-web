@@ -19,7 +19,7 @@ const { t, tm } = useI18n()
             <div class="section__main q-mb-xl">
               <small>{{ t('legal.updated') }}</small>
               <template v-for="(section, index) in tm(`legal.${documentKey}`)" :key="index">
-                <h3>{{ index + 1 }}. {{ section.title }}</h3>
+                <h2 class="look-h3">{{ index + 1 }}. {{ section.title }}</h2>
                 <template v-for="(block, row) in section.body" :key="row">
                   <ul v-if="Array.isArray(block)">
                     <li v-for="(item, line) in block" :key="line">
@@ -47,7 +47,7 @@ const { t, tm } = useI18n()
 <style scoped lang="scss">
 .section {
   &__main {
-    h3 {
+    h2 {
       font-size: 1.25rem;
       line-height: 120%;
       padding-top: 6px;

@@ -1,15 +1,15 @@
 <script setup>
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
+  import { publicConfig } from 'src/config'
 
   const { t, tm } = useI18n()
 
   import macIcon from 'src/assets/macOS.svg'
   import winIcon from 'src/assets/Windows.svg'
-  import ubuntuIcon from 'src/assets/Ubuntu.svg'
+  import ubuntuIcon from 'src/assets/ubuntu.svg'
 
-  const downloadUrl =
-    import.meta.env.VITE_DOWNLOAD_BASE_URL ?? 'https://downloads.slay-app.dev';
+  const downloadUrl = publicConfig.downloadBaseUrl
 
   const list = ref([
     {
@@ -46,7 +46,7 @@ const instructions = computed(() => {
         <div class="container-fluid">
           <div class="section__head">
             <div class="section__title text-center q-mb-xl">
-              <h2 class="gradient-text">{{ t('download.title') }}</h2>
+              <SeoHeading text-key="download.title" :level="1" :look="2" class="gradient-text" />
               <p>{{ t('download.subtitle') }}</p>
             </div>
           </div>
@@ -69,7 +69,7 @@ const instructions = computed(() => {
           </div>
 
           <div class="section__foot q-pb-xl">
-            <h3 class="q-mb-md">{{ t('download.instruction') }}</h3>
+            <h2 class="look-h3 q-mb-md">{{ t('download.instruction') }}</h2>
             <q-list class="liquid-glass--primary text-white">
               <q-item v-for="(item, index) in instructions" :key="index" class="q-pa-md">
                 <q-item-section class="block">

@@ -55,9 +55,7 @@ const faqList = computed(() => {
           <div class="container-fluid">
             <div class="section__main">
               <div class="section__heating q-pb-xl">
-                <h1 class="section__title q-mb-lg">
-                  {{ t('pages.features.consoleAliases.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.consoleAliases.title" :level="1" class="section__title q-mb-lg" />
                 <span class="note q-mb-md">
                   {{ t('pages.features.consoleAliases.note') }}
                 </span>
@@ -98,9 +96,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.about.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.consoleAliases.about.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.consoleAliases.about.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.consoleAliases.about.description') }}
               </p>
@@ -135,9 +131,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.steps.note') }}
               </span>
-              <h1 class="section__title">
-                {{ t('pages.features.consoleAliases.steps.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.consoleAliases.steps.title" :level="2" :look="1" class="section__title" />
             </div>
             <div class="section__main">
               <q-list class="flex">
@@ -183,9 +177,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.management.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{t('pages.features.consoleAliases.management.title')}}
-              </h1>
+              <SeoHeading text-key="pages.features.consoleAliases.management.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.consoleAliases.management.description') }}
               </p>
@@ -227,9 +219,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.tasks.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{t('pages.features.consoleAliases.tasks.title')}}
-              </h1>
+              <SeoHeading text-key="pages.features.consoleAliases.tasks.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.consoleAliases.tasks.description') }}
               </p>
@@ -268,9 +258,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.arguments.note') }}
               </span>
-                <h1 class="section__title q-mb-md">
-                  {{t('pages.features.consoleAliases.arguments.title')}}
-                </h1>
+                <SeoHeading text-key="pages.features.consoleAliases.arguments.title" :level="2" :look="1" class="section__title q-mb-md" />
                 <p class="section__description q-mb-md">
                   {{ t('pages.features.consoleAliases.arguments.description') }}
                 </p>
@@ -312,9 +300,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.commands.note') }}
               </span>
-                <h1 class="section__title q-mb-md">
-                  {{t('pages.features.consoleAliases.commands.title')}}
-                </h1>
+                <SeoHeading text-key="pages.features.consoleAliases.commands.title" :level="2" :look="1" class="section__title q-mb-md" />
                 <p class="section__description q-mb-md">
                   {{ t('pages.features.consoleAliases.commands.description') }}
                 </p>
@@ -364,9 +350,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.search.note') }}
               </span>
-                <h1 class="section__title q-mb-md">
-                  {{t('pages.features.consoleAliases.search.title')}}
-                </h1>
+                <SeoHeading text-key="pages.features.consoleAliases.search.title" :level="2" :look="1" class="section__title q-mb-md" />
                 <p class="section__description q-mb-md">
                   {{ t('pages.features.consoleAliases.search.description') }}
                 </p>
@@ -398,9 +382,7 @@ const faqList = computed(() => {
               <span class="note q-mb-md">
                 {{ t('pages.features.consoleAliases.profiles.note') }}
               </span>
-                <h1 class="section__title q-mb-md">
-                  {{t('pages.features.consoleAliases.profiles.title')}}
-                </h1>
+                <SeoHeading text-key="pages.features.consoleAliases.profiles.title" :level="2" :look="1" class="section__title q-mb-md" />
                 <p class="section__description q-mb-md">
                   {{ t('pages.features.consoleAliases.profiles.description') }}
                 </p>
@@ -464,9 +446,7 @@ const faqList = computed(() => {
               <span class="note q-mb-lg">
                 {{ t('pages.features.consoleAliases.faq.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.consoleAliases.faq.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.consoleAliases.faq.title" :level="2" :look="1" class="section__title q-mb-md" />
             </div>
             <div class="section__main">
               <q-list>
@@ -506,9 +486,7 @@ const faqList = computed(() => {
         <div class="container">
           <div class="container-fluid">
             <div class="section__main column justify-center items-center">
-              <h1 class="section__title q-mb-md">
-                {{t('pages.features.consoleAliases.cta.title')}}
-              </h1>
+              <SeoHeading text-key="pages.features.consoleAliases.cta.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__subtitle q-mb-lg">
                 {{ t('pages.features.consoleAliases.cta.subtitle') }}
               </p>

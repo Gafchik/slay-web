@@ -835,7 +835,7 @@ export default {
         title: 'Server',
         home: {
           title: 'Direkt aus Slay auf Entwicklungsserver zugreifen',
-          note: 'PASSWÖRTER · VERSCHLÜSSELTER TRESOR',
+          note: 'SERVER · SSH & SFTP',
           description: 'Speichere SSH-Verbindungen, öffne ein Terminal, verwalte entfernte Dateien, übertrage Daten und leite Ports im selben Arbeitsbereich weiter.',
           list: [
             {
@@ -1714,5 +1714,18 @@ export default {
     semiannually: 'halbjährlich',
     annually: 'jährlich',
     option: 'OPTION'
+  },
+  consent: {
+    title: 'Cookie-Einstellungen',
+    text: 'Wir verwenden notwendige Cookies, damit die Website funktioniert. Mit deiner Zustimmung nutzen wir auch Analyse-Cookies, um zu verstehen, wie die Website genutzt wird.',
+    accept: 'Akzeptieren',
+    decline: 'Ablehnen',
+    settings: 'Einstellungen',
+    save: 'Speichern',
+    necessary: 'Notwendig',
+    necessaryHint: 'Anmeldung, Sprache und diese Auswahl. Immer aktiv.',
+    analytics: 'Analyse',
+    analyticsHint: 'Google Analytics und Microsoft Clarity helfen uns, die Website zu verbessern.',
+    footerLink: 'Cookie-Einstellungen',
   },
 }

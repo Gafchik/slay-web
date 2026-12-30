@@ -1,4 +1,5 @@
 import { initializePaddle } from '@paddle/paddle-js'
+import { publicConfig } from 'src/config'
 
 let paddleInstance = null
 
@@ -12,8 +13,8 @@ export async function usePaddle(callbacks = {
   }
 
   paddleInstance = await initializePaddle({
-    environment: import.meta.env.VITE_PADDLE_ENV || 'production',
-    token: import.meta.env.VITE_PADDLE_CLIENT_SIDE_TOKEN,
+    environment: publicConfig.paddleEnv,
+    token: publicConfig.paddleToken,
     eventCallback: function(eventData) {
 
       if (eventData.name === 'checkout.completed') {

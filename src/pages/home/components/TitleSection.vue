@@ -72,9 +72,7 @@
         <span class="note q-mb-lg">
           {{ t('pages.home.title.note') }}
         </span>
-        <h1 class="q-mb-md">
-          {{ t('pages.home.title.title') }}
-        </h1>
+        <SeoHeading text-key="pages.home.title.title" :level="1" class="q-mb-md" />
         <p class="q-mb-xl">
           {{ t('pages.home.title.description') }}
         </p>

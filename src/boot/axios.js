@@ -4,6 +4,7 @@ import { Notify } from 'quasar'
 import Cookies from 'js-cookie'
 import { i18n } from 'boot/i18n'
 import { getRouteNameByPath } from 'src/i18n/locales'
+import { apiBaseUrl } from 'src/config'
 
 // Be careful when using SSR for cross-request state pollution
 // due to creating a Singleton instance here;
@@ -13,7 +14,7 @@ import { getRouteNameByPath } from 'src/i18n/locales'
 // for each client)
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api',
+  baseURL: apiBaseUrl,
 })
 
 api.defaults.headers.common['Content-Type'] = 'application/json'

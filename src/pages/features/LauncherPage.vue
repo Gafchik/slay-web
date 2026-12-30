@@ -90,9 +90,7 @@
           <div class="container-fluid">
             <div class="section__main">
               <div class="section__heating q-pb-xl">
-                <h1 class="section__title q-mb-md">
-                  {{ t('pages.features.launcherWorkspace.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.launcherWorkspace.title" :level="1" class="section__title q-mb-md" />
                 <span class="note q-mb-md">
                   {{ t('pages.features.launcherWorkspace.note') }}
                 </span>
@@ -133,9 +131,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.launcherWorkspace.about.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.launcherWorkspace.about.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.launcherWorkspace.about.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.launcherWorkspace.about.description') }}
               </p>
@@ -188,9 +184,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.launcherWorkspace.steps.note') }}
               </span>
-              <h1 class="section__title q-mb-md"
-                  v-html="t('pages.features.launcherWorkspace.steps.title')">
-              </h1>
+              <SeoHeading text-key="pages.features.launcherWorkspace.steps.title" :level="2" :look="1" class="section__title q-mb-md" html />
               <p class="section__description">
                 {{ t('pages.features.launcherWorkspace.steps.description') }}
               </p>
@@ -406,9 +400,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.launcherWorkspace.profiles.note') }}
               </span>
-              <h1 class="section__title q-mb-md"
-                  v-html="t('pages.features.launcherWorkspace.profiles.title')">
-              </h1>
+              <SeoHeading text-key="pages.features.launcherWorkspace.profiles.title" :level="2" :look="1" class="section__title q-mb-md" html />
               <p class="section__description">
                 {{ t('pages.features.launcherWorkspace.profiles.description') }}
               </p>
@@ -438,9 +430,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.launcherWorkspace.essential.note') }}
               </span>
-              <h1 class="section__title q-mb-md"
-                  v-html="t('pages.features.launcherWorkspace.essential.title')">
-              </h1>
+              <SeoHeading text-key="pages.features.launcherWorkspace.essential.title" :level="2" :look="1" class="section__title q-mb-md" html />
               <p class="section__description">
                 {{ t('pages.features.launcherWorkspace.essential.description') }}
               </p>
@@ -473,9 +463,7 @@
           <div class="container-fluid">
             <div class="section__main">
               <div class="section__head q-mb-xl">
-                <h1 class="section__title q-mb-md">
-                  {{t('pages.features.launcherWorkspace.platforms.title')}}
-                </h1>
+                <SeoHeading text-key="pages.features.launcherWorkspace.platforms.title" :level="2" :look="1" class="section__title q-mb-md" />
                 <p class="section__description">
                   {{ t('pages.features.launcherWorkspace.platforms.description') }}
                 </p>
@@ -503,9 +491,7 @@
         <div class="container">
           <div class="container-fluid">
             <div class="section__main column justify-center items-center">
-              <h1 class="section__title q-mb-md">
-                {{t('pages.features.launcherWorkspace.cta.title')}}
-              </h1>
+              <SeoHeading text-key="pages.features.launcherWorkspace.cta.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__subtitle q-mb-md">
                 {{ t('pages.features.launcherWorkspace.cta.subtitle') }}
               </p>

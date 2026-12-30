@@ -139,9 +139,7 @@
               <span class="section__subtitle q-mb-sm">
                 {{t('pricing.subtitle')}}
               </span>
-              <h1 class="section__description">
-                {{t('pricing.title')}}
-              </h1>
+              <SeoHeading text-key="pricing.title" :level="1" class="section__description" />
               <q-list class="cards row justify-center">
                 <q-item v-for="item in cards" :key="item.key"
                         class="card q-py-none"
@@ -228,9 +226,7 @@
               <span class="note q-mb-lg">
                 {{ t('pricing.features.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pricing.features.title') }}
-              </h1>
+              <SeoHeading text-key="pricing.features.title" :level="2" :look="1" class="section__title q-mb-md" />
             </div>
             <div class="section__main">
               <div class="section__column section__column-left">
@@ -262,9 +258,7 @@
               <span class="note q-mb-lg">
                 {{ t('pricing.faq.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pricing.faq.title') }}
-              </h1>
+              <SeoHeading text-key="pricing.faq.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pricing.faq.description') }}
               </p>
@@ -307,9 +301,7 @@
           <div class="section__body">
             <div class="section__main">
               <div class="column justify-center items-center">
-                <h1 class="section__title q-mb-sm">
-                  {{ t('pricing.cta.title') }}
-                </h1>
+                <SeoHeading text-key="pricing.cta.title" :level="2" :look="1" class="section__title q-mb-sm" />
                 <p class="section__description q-mb-md">
                   {{ t('pricing.cta.subtitle') }}
                 </p>

@@ -59,7 +59,7 @@ const filteredCategories = computed(() => {
               {{ t('faq.aiBadge') }}
             </span>
 
-            <h1 class="gradient-text">{{ t('faq.title') }}</h1>
+            <SeoHeading text-key="faq.title" :level="1" class="gradient-text" />
             <p class="q-mb-lg">{{ t('faq.subtitle') }}</p>
 
             <div class="flex justify-center q-mb-lg q-py-xs">

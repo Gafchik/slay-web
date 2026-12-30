@@ -12,7 +12,7 @@ export default defineConfig((ctx) => {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
-    boot: ['icons', 'i18n', 'axios', 'router-auth'],
+    boot: [{ path: 'runtime-config', client: false }, 'icons', 'i18n', 'components', 'axios', { path: 'analytics', server: false }, { path: 'router-auth', server: false }],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#css
     css: ['reset.css', 'app.scss', '~animate.css/animate.min.css'],
@@ -39,6 +39,12 @@ export default defineConfig((ctx) => {
       },
 
       vueRouterMode: 'history', // available values: 'hash', 'history'
+
+      async afterBuild({ quasarConf }) {
+        if (ctx.modeName !== 'ssr') return
+        const { writeSeoPages } = await import(`${process.cwd()}/scripts/seo-pages.mjs`)
+        await writeSeoPages(quasarConf.build.distDir)
+      },
       // vueRouterBase,
       // vueDevtools,
       // vueOptionsAPI: false,
@@ -64,9 +70,7 @@ export default defineConfig((ctx) => {
             // if you want to use Vue I18n Legacy API, you need to set `compositionOnly: false`
             // compositionOnly: false,
 
-            // if you want to use named tokens in your Vue I18n messages, such as 'Hello {name}',
-            // you need to set `runtimeOnly: false`
-            // runtimeOnly: false,
+            runtimeOnly: false,
 
             ssr: ctx.modeName === 'ssr',
 
@@ -134,9 +138,7 @@ export default defineConfig((ctx) => {
       prodPort: 3000, // The default port that the production server should use
       // (gets superseded if process.env.PORT is specified at runtime)
 
-      middlewares: [
-        'render', // keep this as last one
-      ],
+      middlewares: ['redirects', 'seo', 'render'],
 
       // extendPackageJson (json) {},
       // extendSSRWebserverConf (esbuildConf) {},

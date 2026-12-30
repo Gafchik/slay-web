@@ -26,9 +26,7 @@
             <span class="note q-mb-lg">
               {{ t('pages.home.distinction.note') }}
             </span>
-            <h1 class="section__title q-mb-md">
-              {{ t('pages.home.distinction.title') }}
-            </h1>
+            <SeoHeading text-key="pages.home.distinction.title" :level="2" :look="1" class="section__title q-mb-md" />
             <p class="section__subtitle">
               {{ t('pages.home.distinction.description') }}
             </p>

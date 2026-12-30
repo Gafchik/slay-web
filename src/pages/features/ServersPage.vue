@@ -80,9 +80,7 @@
                 <span class="note q-mb-md">
                   {{ t('pages.features.servers.home.note') }}
                 </span>
-                <h1 class="section__title q-mb-lg">
-                  {{ t('pages.features.servers.home.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.servers.home.title" :level="1" class="section__title q-mb-lg" />
                 <p class="section__description q-mb-lg">
                   {{ t('pages.features.servers.home.description') }}
                 </p>
@@ -122,9 +120,7 @@
               <span class="note q-mb-lg">
                 {{ t('pages.features.servers.workspace.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.workspace.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.workspace.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.servers.workspace.description') }}
               </p>
@@ -158,9 +154,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.steps.note') }}
               </span>
-              <h1 class="section__title">
-                {{ t('pages.features.servers.steps.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.steps.title" :level="2" :look="1" class="section__title" />
             </div>
             <div class="section__main">
               <q-list class="flex">
@@ -188,9 +182,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.starts.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.starts.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.starts.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-lg">
                 {{ t('pages.features.servers.starts.description') }}
               </p>
@@ -222,9 +214,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.server.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.server.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.server.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-lg">
                 {{ t('pages.features.servers.server.description') }}
               </p>
@@ -284,9 +274,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.terminal.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.terminal.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.terminal.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-lg">
                 {{ t('pages.features.servers.terminal.description') }}
               </p>
@@ -321,9 +309,7 @@
                   <span class="note q-mb-md">
                     {{ t('pages.features.servers.sftp.note') }}
                   </span>
-                <h1 class="section__title q-mb-md">
-                  {{ t('pages.features.servers.sftp.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.servers.sftp.title" :level="2" :look="1" class="section__title q-mb-md" />
               </div>
               <div class="col">
                 <p class="section__description q-mb-lg">
@@ -350,9 +336,7 @@
                 <span class="note q-mb-md">
                   {{ t('pages.features.servers.loads.note') }}
                 </span>
-                <h1 class="section__title q-mb-md">
-                  {{ t('pages.features.servers.loads.title') }}
-                </h1>
+                <SeoHeading text-key="pages.features.servers.loads.title" :level="2" :look="1" class="section__title q-mb-md" />
                 <p class="section__description q-mb-xl">
                   {{ t('pages.features.servers.loads.description') }}
                 </p>
@@ -387,9 +371,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.transfers.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.transfers.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.transfers.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.servers.transfers.description') }}
               </p>
@@ -419,9 +401,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.ports.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.ports.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.ports.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-md">
                 {{ t('pages.features.servers.ports.description') }}
               </p>
@@ -457,9 +437,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.profiles.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.profiles.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.profiles.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description q-mb-xl">
                 {{ t('pages.features.servers.profiles.description') }}
               </p>
@@ -490,9 +468,7 @@
               <span class="note q-mb-md">
                 {{ t('pages.features.servers.verification.note') }}
               </span>
-              <h1 class="section__titlee q-mb-md">
-                {{ t('pages.features.servers.verification.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.verification.title" :level="2" :look="1" class="section__titlee q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.servers.verification.description') }}
               </p>
@@ -530,9 +506,7 @@
               <span class="note q-mb-lg">
                 {{ t('pages.features.servers.faq.note') }}
               </span>
-              <h1 class="section__title q-mb-md">
-                {{ t('pages.features.servers.faq.title') }}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.faq.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__description">
                 {{ t('pages.features.servers.faq.description') }}
               </p>
@@ -575,9 +549,7 @@
         <div class="container-fluid">
           <div class="section__body">
             <div class="section__main column justify-center items-center">
-              <h1 class="section__title q-mb-md">
-                {{t('pages.features.servers.cta.title')}}
-              </h1>
+              <SeoHeading text-key="pages.features.servers.cta.title" :level="2" :look="1" class="section__title q-mb-md" />
               <p class="section__subtitle q-mb-md">
                 {{ t('pages.features.servers.cta.subtitle') }}
               </p>

@@ -835,7 +835,7 @@ export default {
         title: 'Servers',
         home: {
           title: 'Connect to development servers without leaving Slay',
-          note: "PASSWORDS · ENCRYPTED VAULT",
+          note: "SERVERS · SSH & SFTP",
           description: 'Save SSH connections, open a terminal, manage remote files, transfer data, and run port forwarding from the same developer workspace.',
           list: [
             {
@@ -1714,5 +1714,18 @@ export default {
     semiannually: 'semiannually',
     annually: 'annually',
     option: 'OPTION'
+  },
+  consent: {
+    title: 'Cookie settings',
+    text: 'We use necessary cookies to run the site. With your consent we also use analytics cookies to see how the site is used.',
+    accept: 'Accept',
+    decline: 'Decline',
+    settings: 'Settings',
+    save: 'Save',
+    necessary: 'Necessary',
+    necessaryHint: 'Sign-in, language and this choice. Always on.',
+    analytics: 'Analytics',
+    analyticsHint: 'Google Analytics and Microsoft Clarity help us improve the site.',
+    footerLink: 'Cookie settings',
   },
 }
