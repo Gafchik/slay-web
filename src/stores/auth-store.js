@@ -13,6 +13,11 @@ export const useAuthStore = defineStore('useAuthStore', () => {
   const user = ref(null)
 
   const isLoggedIn = computed(() => !!accessToken.value)
+  const hydrated = ref(false)
+  const showLoggedIn = computed(() => hydrated.value && isLoggedIn.value)
+  const markHydrated = () => {
+    hydrated.value = true
+  }
 
   const updateUserDataRequest = async (userData) => {
     if (!accessToken.value) return
@@ -164,6 +169,8 @@ export const useAuthStore = defineStore('useAuthStore', () => {
     accessToken,
     user,
     isLoggedIn,
+    showLoggedIn,
+    markHydrated,
     getUserData,
     registerRequest,
     loginRequest,

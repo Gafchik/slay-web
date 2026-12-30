@@ -1,3 +1,5 @@
+export const LOCALE_STORAGE_KEY = 'app-locale'
+
 export const DEFAULT_LOCALE = 'en'
 
 export const LOCALES = {

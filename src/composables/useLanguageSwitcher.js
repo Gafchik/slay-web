@@ -4,10 +4,9 @@ import {
   LOCALES,
   getLocaleByUrl,
   getLocaleKeyByI18n,
-  getRouteKeyFromName
+  getRouteKeyFromName,
+  LOCALE_STORAGE_KEY,
 } from 'src/i18n/locales'
-
-const LOCALE_STORAGE_KEY = 'app-locale'
 
 export function useLanguageSwitcher() {
   const route = useRoute()

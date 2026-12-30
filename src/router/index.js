@@ -2,8 +2,8 @@ import { defineRouter } from '#q-app/wrappers'
 import {
   getLocaleByUrl,
   getRoutePrefixByPath,
-  detectBrowserLocale,
-  getUrlByI18nLocale
+  getUrlByI18nLocale,
+  LOCALE_STORAGE_KEY,
 } from 'src/i18n/locales'
 import {
   createRouter,
@@ -13,8 +13,6 @@ import {
 } from 'vue-router'
 import routes from './routes'
 import { useAuthStore } from 'src/stores/auth-store'
-
-const LOCALE_STORAGE_KEY = 'app-locale'
 
 export default defineRouter(function () {
   const createHistory = process.env.SERVER
@@ -40,14 +38,9 @@ export default defineRouter(function () {
           return next({ path: `/${url}/auth/callback`, query: to.query, hash: to.hash, replace: true })
         }
       }
-      if (to.path === '/' && !to.redirectedFrom && !from.name) {
-        const preferred = localStorage.getItem(LOCALE_STORAGE_KEY) || detectBrowserLocale()
-        const url = getUrlByI18nLocale(preferred)
-        if (url) {
-          return next({ path: `/${url}`, query: to.query, hash: to.hash, replace: true })
-        }
+      if (!(to.path === '/' && !to.redirectedFrom && !from.name)) {
+        localStorage.setItem(LOCALE_STORAGE_KEY, currentLocale)
       }
-      localStorage.setItem(LOCALE_STORAGE_KEY, currentLocale)
     }
 
     if (process.env.SERVER) {

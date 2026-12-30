@@ -28,7 +28,7 @@
   const {priceCards} = storeToRefs(billingStore)
 
   const authStore = useAuthStore()
-  const {isLoggedIn, user } = storeToRefs(authStore)
+  const {isLoggedIn, showLoggedIn, user } = storeToRefs(authStore)
 
   const hasActiveAccess = computed(() => {
     return user.value?.has_active_trial || user.value?.has_active_subscription
@@ -197,7 +197,7 @@
                     </div>
                     <div v-if="getText('buttons.start')" class="card__foot">
                       <q-btn @click="clickStartBtn(item.price_id)"
-                             :disable="isLoggedIn && !hasActiveAccess && !item.price_id"
+                             :disable="showLoggedIn && !hasActiveAccess && !item.price_id"
                              unelevated
                              rounded
                              flat

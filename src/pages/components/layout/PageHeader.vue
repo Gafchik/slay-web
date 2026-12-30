@@ -16,7 +16,7 @@
 
   const $q = useQuasar()
   const authStore = useAuthStore()
-  const { isLoggedIn } = storeToRefs(authStore)
+  const { showLoggedIn } = storeToRefs(authStore)
 
   const route = useRoute()
   const isHeaderScrolled = ref(false)
@@ -44,8 +44,8 @@
   const isFaqRoute = computed(() => route.name === localeRouteName('faq'))
   const isDesktop = computed(() => $q.screen.width >= 1240)
   const mobileMenuWidth = computed(() => Math.min($q.screen.width, 360))
-  const accountRoute = computed(() => isLoggedIn.value ? 'profile' : 'login')
-  const accountLabel = computed(() => t(isLoggedIn.value ? 'buttons.profile' : 'buttons.login'))
+  const accountRoute = computed(() => showLoggedIn.value ? 'profile' : 'login')
+  const accountLabel = computed(() => t(showLoggedIn.value ? 'buttons.profile' : 'buttons.login'))
 
   const updateHeaderBackground = () => {
     isHeaderScrolled.value = window.scrollY > 20
@@ -409,7 +409,7 @@
           no-caps
           color="primary"
           class="mobile-menu__account full-width"
-          :icon="isLoggedIn ? 'account_circle' : 'login'"
+          :icon="showLoggedIn ? 'account_circle' : 'login'"
           :label="accountLabel"
           :to="localeTo(accountRoute)"
         />

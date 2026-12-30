@@ -40,7 +40,7 @@ export default defineSsrMiddleware(({ app, resolve, render, serve }) => {
         return
       }
 
-      console.error(err.stack)
+      console.error(`SSR render failed for ${request.url}:`, err?.stack || err)
       return reply.code(500).type('text/html; charset=utf-8').send('500 | Internal Server Error')
     }
   })
