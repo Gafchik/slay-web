@@ -26,6 +26,11 @@ api.interceptors.request.use((config) => {
 })
 
 export default defineBoot(({ app, router }) => {
+  app.config.globalProperties.$axios = axios
+  app.config.globalProperties.$api = api
+
+  if (process.env.SERVER) return
+
   const notifySuccess = (message) => {
     Notify.create({
       message,
@@ -75,16 +80,6 @@ export default defineBoot(({ app, router }) => {
       return Promise.reject(error)
     }
   )
-
-  // for use inside Vue files (Options API) through this.$axios and this.$api
-
-  app.config.globalProperties.$axios = axios
-  // ^ ^ ^ this will allow you to use this.$axios (for Vue Options API form)
-  //       so you won't necessarily have to import axios in each vue file
-
-  app.config.globalProperties.$api = api
-  // ^ ^ ^ this will allow you to use this.$api (for Vue Options API form)
-  //       so you can easily perform requests against your app's API
 })
 
 export { api }
